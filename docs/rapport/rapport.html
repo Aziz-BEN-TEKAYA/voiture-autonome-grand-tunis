@@ -62,6 +62,7 @@
              border-radius: 50%; background: var(--accent); color: #fff; font-size: 10.5pt; }
   .toc .points { flex: 1; border-bottom: 1.5px dotted #bdc1c6; margin: 0 8px; transform: translateY(-4px); }
   .toc .pg { min-width: 22px; text-align: right; color: var(--gris); font-weight: 400; }
+  tr.ref td { color: #5f6368; font-style: italic; }
 </style>
 </head>
 <body>
@@ -81,442 +82,271 @@
   </div>
 </div>
 
+
 <div class="sommaire-page">
 <h2>Sommaire</h2>
 <div class="toc">
-  <div class="l1"><span class="no">1</span>Solution proposée<span class="points"></span><span class="pg" data-titre="1. Solution proposée">3</span></div>
-  <div class="l2">1.1 Démarche<span class="points"></span><span class="pg" data-titre="1.1 Démarche">3</span></div>
-  <div class="l2">1.2 Méthodes comparées<span class="points"></span><span class="pg" data-titre="1.2 Méthodes comparées">3</span></div>
-  <div class="l2">1.3 Indicateurs<span class="points"></span><span class="pg" data-titre="1.3 Indicateurs">4</span></div>
-  <div class="l1"><span class="no">2</span>Simulateur de trafic sur le réseau réel<span class="points"></span><span class="pg" data-titre="2. Simulateur de trafic sur le réseau réel">4</span></div>
-  <div class="l2">2.1 Réseau<span class="points"></span><span class="pg" data-titre="2.1 Réseau">4</span></div>
-  <div class="l2">2.2 Trafic<span class="points"></span><span class="pg" data-titre="2.2 Trafic">4</span></div>
+  <div class="l1"><span class="no">1</span>Objectif et démarche<span class="points"></span><span class="pg" data-titre="1. Objectif et démarche">3</span></div>
+  <div class="l2">1.1 Le problème<span class="points"></span><span class="pg" data-titre="1.1 Le problème">3</span></div>
+  <div class="l2">1.2 Démarche<span class="points"></span><span class="pg" data-titre="1.2 Démarche">3</span></div>
+  <div class="l2">1.3 Architecture de la solution<span class="points"></span><span class="pg" data-titre="1.3 Architecture de la solution">3</span></div>
+  <div class="l1"><span class="no">2</span>Les données : sources et utilisation<span class="points"></span><span class="pg" data-titre="2. Les données : sources et utilisation">4</span></div>
+  <div class="l2">2.1 D'où viennent les données<span class="points"></span><span class="pg" data-titre="2.1 D'où viennent les données">4</span></div>
+  <div class="l2">2.2 Du réseau OSM au simulateur<span class="points"></span><span class="pg" data-titre="2.2 Du réseau OSM au simulateur">5</span></div>
   <div class="l2">2.3 Calage sur TomTom<span class="points"></span><span class="pg" data-titre="2.3 Calage sur TomTom">5</span></div>
-  <div class="l2">2.4 Virages et risque<span class="points"></span><span class="pg" data-titre="2.4 Virages et risque">5</span></div>
-  <div class="l1"><span class="no">3</span>Prédiction du temps de parcours (ANN)<span class="points"></span><span class="pg" data-titre="3. Prédiction du temps de parcours (ANN)">5</span></div>
-  <div class="l1"><span class="no">4</span>Agent d'apprentissage par renforcement<span class="points"></span><span class="pg" data-titre="4. Agent d'apprentissage par renforcement">7</span></div>
-  <div class="l2">4.1 État, actions, récompense<span class="points"></span><span class="pg" data-titre="4.1 État, actions, récompense">7</span></div>
-  <div class="l2">4.2 D3QN résiduel<span class="points"></span><span class="pg" data-titre="4.2 D3QN résiduel">7</span></div>
-  <div class="l1"><span class="no">5</span>Résultats sur le temps de trajet<span class="points"></span><span class="pg" data-titre="5. Résultats sur le temps de trajet">8</span></div>
-  <div class="l1"><span class="no">6</span>Où un agent peut-il gagner ? Diagnostic de marge<span class="points"></span><span class="pg" data-titre="6. Où un agent peut-il gagner ? Diagnostic de marge">9</span></div>
-  <div class="l1"><span class="no">7</span>Poids du risque en entrée de l'agent<span class="points"></span><span class="pg" data-titre="7. Poids du risque en entrée de l'agent">10</span></div>
-  <div class="l2">7.1 Le problème<span class="points"></span><span class="pg" data-titre="7.1 Le problème">10</span></div>
-  <div class="l2">7.2 Un défaut de l'a priori<span class="points"></span><span class="pg" data-titre="7.2 Un défaut de l'a priori">11</span></div>
-  <div class="l2">7.3 Résultats<span class="points"></span><span class="pg" data-titre="7.3 Résultats">11</span></div>
-  <div class="l1"><span class="no">8</span>Objectif ponctualité<span class="points"></span><span class="pg" data-titre="8. Objectif ponctualité">11</span></div>
-  <div class="l2">8.1 Principe<span class="points"></span><span class="pg" data-titre="8.1 Principe">11</span></div>
-  <div class="l2">8.2 Réglage de l'heure limite<span class="points"></span><span class="pg" data-titre="8.2 Réglage de l'heure limite">12</span></div>
-  <div class="l2">8.3 Résultats<span class="points"></span><span class="pg" data-titre="8.3 Résultats">12</span></div>
-  <div class="l1"><span class="no">9</span>IA explicable (XAI)<span class="points"></span><span class="pg" data-titre="9. IA explicable (XAI)">13</span></div>
-  <div class="l2">9.1 L'ANN : quelles entrées comptent ?<span class="points"></span><span class="pg" data-titre="9.1 L'ANN : quelles entrées comptent ?">13</span></div>
-  <div class="l2">9.2 L'agent : quand et pourquoi s'écarte-t-il de Dijkstra ?<span class="points"></span><span class="pg" data-titre="9.2 L'agent : quand et pourquoi s'écarte-t-il de Dijkstra ?">14</span></div>
-  <div class="l1"><span class="no">10</span>Application : API Flask et appli Android<span class="points"></span><span class="pg" data-titre="10. Application : API Flask et appli Android">15</span></div>
-  <div class="l1"><span class="no">11</span>Bilan et limites<span class="points"></span><span class="pg" data-titre="11. Bilan et limites">16</span></div>
+  <div class="l2">2.4 Utilisation des données simulées<span class="points"></span><span class="pg" data-titre="2.4 Utilisation des données simulées">5</span></div>
+  <div class="l1"><span class="no">3</span>Prévoir le trafic : le réseau de neurones (ANN)<span class="points"></span><span class="pg" data-titre="3. Prévoir le trafic : le réseau de neurones (ANN)">5</span></div>
+  <div class="l2">3.1 Ce que fait l'ANN<span class="points"></span><span class="pg" data-titre="3.1 Ce que fait l'ANN">5</span></div>
+  <div class="l2">3.2 Évaluation<span class="points"></span><span class="pg" data-titre="3.2 Évaluation">6</span></div>
+  <div class="l1"><span class="no">4</span>L'agent RL : sa priorité et sa décision<span class="points"></span><span class="pg" data-titre="4. L'agent RL : sa priorité et sa décision">7</span></div>
+  <div class="l2">4.1 La priorité de l'agent<span class="points"></span><span class="pg" data-titre="4.1 La priorité de l'agent">7</span></div>
+  <div class="l2">4.2 Ce que l'agent voit et ce qu'il peut faire<span class="points"></span><span class="pg" data-titre="4.2 Ce que l'agent voit et ce qu'il peut faire">7</span></div>
+  <div class="l2">4.3 Comment se fait la décision<span class="points"></span><span class="pg" data-titre="4.3 Comment se fait la décision">8</span></div>
+  <div class="l2">4.4 Trois versions de l'agent<span class="points"></span><span class="pg" data-titre="4.4 Trois versions de l'agent">8</span></div>
+  <div class="l1"><span class="no">5</span>Performance des modèles<span class="points"></span><span class="pg" data-titre="5. Performance des modèles">9</span></div>
+  <div class="l2">5.1 Choix du type d'agent (grille 7 × 7)<span class="points"></span><span class="pg" data-titre="5.1 Choix du type d'agent (grille 7 × 7)">9</span></div>
+  <div class="l2">5.2 Les quatre modèles sur le réseau réel<span class="points"></span><span class="pg" data-titre="5.2 Les quatre modèles sur le réseau réel">10</span></div>
+  <div class="l1"><span class="no">6</span>Comprendre les modèles (IA explicable)<span class="points"></span><span class="pg" data-titre="6. Comprendre les modèles (IA explicable)">11</span></div>
+  <div class="l1"><span class="no">7</span>Application : API et appli Android<span class="points"></span><span class="pg" data-titre="7. Application : API et appli Android">12</span></div>
+  <div class="l1"><span class="no">8</span>Bilan et limites<span class="points"></span><span class="pg" data-titre="8. Bilan et limites">13</span></div>
 </div>
 </div>
 
-<h2 id="s1"><span class="num">1</span>Solution proposée</h2>
-<h3>1.1 Démarche</h3>
-<p>Le projet part de l'article de Huang (2024, <i>Alexandria Engineering Journal</i>, vol. 106), où un ANN prévoit le
-trafic et un agent DQN commande un feu. Nous avons gardé l'idée (une prédiction du trafic qui entre dans l'état d'un
-agent RL) et changé le rôle de l'agent : ici il conduit. À chaque carrefour, il choisit le tronçon suivant, en voyant
-le trafic actuel et la prédiction de l'ANN à 5 minutes.</p>
-<p>Le travail s'est fait en trois temps. Nous avons d'abord construit et validé la méthode sur une grille synthétique
-de 7 × 7 carrefours. Nous l'avons ensuite portée sur le vrai réseau routier du Grand Tunis (OpenStreetMap), avec un
-simulateur calé sur les temps de TomTom. Enfin, nous l'avons branchée sur une API et une application Android. La
-dernière partie du rapport (sections 6 à 8) décrit les expériences menées après une revue des résultats, qui
-montraient que l'agent ne battait pas un simple GPS sur le temps moyen.</p>
-<p>La solution compte deux volets (figure 1). Hors ligne, un simulateur de trafic sur le réseau réel produit des
-journées de circulation ; elles servent à entraîner l'ANN, puis l'agent, qui utilise les prédictions de l'ANN. En
-ligne, l'API combine ces modèles avec des données en direct pour noter plusieurs itinéraires, et l'application
-Android les affiche puis guide le conducteur. Le profil choisi par l'utilisateur fixe le poids λ du risque.</p>
+<h2 id="s1"><span class="num">1</span>Objectif et démarche</h2>
+<h3>1.1 Le problème</h3>
+<p>Dans le Grand Tunis, un même trajet peut prendre 15 ou 30 minutes selon l'heure et les bouchons. Les applications
+de navigation recalculent l'itinéraire à partir du trafic du moment. Notre projet pose deux questions : peut-on
+<b>prévoir le trafic des prochaines minutes</b> avec un réseau de neurones (ANN), et un agent d'<b>apprentissage par
+renforcement</b> (RL) qui utilise ces prévisions peut-il choisir de meilleurs itinéraires, en tenant compte à la fois
+du temps et de la sécurité ?</p>
+<p>Le projet part de l'article de Huang (2024, Alexandria Engineering Journal, vol. 106), où un ANN prévoit le trafic
+et un agent RL commande un feu. Nous avons gardé l'idée d'une prévision qui alimente l'agent, mais ici l'agent
+conduit : à chaque carrefour, il choisit la route suivante.</p>
+
+<h3>1.2 Démarche</h3>
+<p>Le travail s'est fait en trois étapes :</p>
+<ul>
+  <li><b>Mise au point sur une grille</b> de 7 × 7 carrefours, pour choisir le type d'agent ;</li>
+  <li><b>Passage au réseau réel</b> du Grand Tunis (OpenStreetMap), avec un simulateur de trafic calé sur les temps de TomTom ;</li>
+  <li><b>Mise en service</b> dans une API et une application Android, qui proposent et guident un itinéraire réel.</li>
+</ul>
+
+<h3>1.3 Architecture de la solution</h3>
+<p>La solution a deux volets (figure 1). Hors ligne, le simulateur produit des journées de circulation ; elles
+servent à entraîner l'ANN, puis l'agent. En ligne, l'API combine ces modèles avec des données en direct pour noter
+plusieurs itinéraires, et l'application les affiche puis guide le conducteur.</p>
 <figure><svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial"><defs><marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5f6368"/></marker></defs><text x="10" y="18" font-size="11.5" font-weight="700" fill="#1a73e8">APPRENTISSAGE (hors ligne)</text><rect x="10" y="28" width="150" height="82" rx="8" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/><text x="85.0" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#202124">Réseau OSM</text><text x="85.0" y="65" text-anchor="middle" font-size="10.5" fill="#3c4043">Grand Tunis</text><text x="85.0" y="79" text-anchor="middle" font-size="10.5" fill="#3c4043">2 502 carrefours</text><text x="85.0" y="93" text-anchor="middle" font-size="10.5" fill="#3c4043">5 229 tronçons</text><rect x="190" y="28" width="150" height="82" rx="8" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/><text x="265.0" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#202124">Simulateur</text><text x="265.0" y="65" text-anchor="middle" font-size="10.5" fill="#3c4043">BPR, pointes, incidents</text><text x="265.0" y="79" text-anchor="middle" font-size="10.5" fill="#3c4043">feux, stops, virages</text><text x="265.0" y="93" text-anchor="middle" font-size="10.5" fill="#3c4043">calé sur TomTom</text><rect x="370" y="28" width="150" height="82" rx="8" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/><text x="445.0" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#202124">ANN</text><text x="445.0" y="65" text-anchor="middle" font-size="10.5" fill="#3c4043">temps de chaque</text><text x="445.0" y="79" text-anchor="middle" font-size="10.5" fill="#3c4043">tronçon à t + 5 min</text><text x="445.0" y="93" text-anchor="middle" font-size="10.5" fill="#3c4043">MLP 11-128-64-1</text><rect x="550" y="28" width="150" height="82" rx="8" fill="#e8f0fe" stroke="#1a73e8" stroke-width="1.5"/><text x="625.0" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="#202124">Agent D3QN résiduel</text><text x="625.0" y="65" text-anchor="middle" font-size="10.5" fill="#3c4043">choisit le tronçon</text><text x="625.0" y="79" text-anchor="middle" font-size="10.5" fill="#3c4043">suivant à chaque</text><text x="625.0" y="93" text-anchor="middle" font-size="10.5" fill="#3c4043">carrefour</text><line x1="160" y1="69" x2="186" y2="69" stroke="#5f6368" stroke-width="1.6" marker-end="url(#pointe)"/><line x1="340" y1="69" x2="366" y2="69" stroke="#5f6368" stroke-width="1.6" marker-end="url(#pointe)"/><line x1="520" y1="69" x2="546" y2="69" stroke="#5f6368" stroke-width="1.6" marker-end="url(#pointe)"/><text x="10" y="160" font-size="11.5" font-weight="700" fill="#188038">APPLICATION (en ligne)</text><rect x="10" y="170" width="150" height="82" rx="8" fill="#e6f4ea" stroke="#188038" stroke-width="1.5"/><text x="85.0" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="#202124">Données en direct</text><text x="85.0" y="207" text-anchor="middle" font-size="10.5" fill="#3c4043">TomTom (trafic, incidents)</text><text x="85.0" y="221" text-anchor="middle" font-size="10.5" fill="#3c4043">OpenRouteService</text><text x="85.0" y="235" text-anchor="middle" font-size="10.5" fill="#3c4043">Open-Meteo (pluie)</text><rect x="280" y="170" width="190" height="82" rx="8" fill="#e6f4ea" stroke="#188038" stroke-width="1.5"/><text x="375.0" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="#202124">API Flask</text><text x="375.0" y="207" text-anchor="middle" font-size="10.5" fill="#3c4043">3 itinéraires + celui de l'IA</text><text x="375.0" y="221" text-anchor="middle" font-size="10.5" fill="#3c4043">durée à 15 / 30 min,</text><text x="375.0" y="235" text-anchor="middle" font-size="10.5" fill="#3c4043">bouchon, risque, profil λ</text><rect x="550" y="170" width="150" height="82" rx="8" fill="#e6f4ea" stroke="#188038" stroke-width="1.5"/><text x="625.0" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="#202124">Appli Android</text><text x="625.0" y="207" text-anchor="middle" font-size="10.5" fill="#3c4043">carte et notes</text><text x="625.0" y="221" text-anchor="middle" font-size="10.5" fill="#3c4043">guidage GPS</text><text x="625.0" y="235" text-anchor="middle" font-size="10.5" fill="#3c4043">mode démo</text><line x1="160" y1="211" x2="276" y2="211" stroke="#5f6368" stroke-width="1.6" marker-end="url(#pointe)"/><line x1="470" y1="211" x2="546" y2="211" stroke="#5f6368" stroke-width="1.6" marker-end="url(#pointe)"/><path d="M 445 110 C 445 140, 400 140, 380 166" fill="none" stroke="#5f6368" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#pointe)"/><path d="M 625 110 C 625 145, 480 140, 430 166" fill="none" stroke="#5f6368" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#pointe)"/><text x="398" y="142" text-anchor="end" font-size="10" fill="#5f6368">modèles entraînés</text><text x="350" y="285" text-anchor="middle" font-size="10.5" fill="#5f6368">Profil choisi par l'utilisateur : λ = 0,2 (rapide), 0,5 (équilibré) ou 1,5 (sûr) minute par point de risque</text></svg><figcaption>Figure 1. Architecture de la solution.</figcaption></figure>
 
-<h3>1.2 Méthodes comparées</h3>
-<p>Toutes les méthodes « Dijkstra » utilisent le même algorithme de plus court chemin ; elles diffèrent par le coût
-mis sur chaque tronçon et par le moment où le chemin est calculé. Pour un profil, le coût d'un trajet vaut
-<i>temps + λ × risque</i>, où λ (0,2, 0,5 ou 1,5 minute par point de risque) est fixé par le profil choisi.</p>
+<h2 id="s2"><span class="num">2</span>Les données : sources et utilisation</h2>
+<h3>2.1 D'où viennent les données</h3>
 <table>
-  <tr><th>Méthode</th><th>Coût d'un tronçon</th><th>Chemin calculé</th><th>Équivalent dans la vie réelle</th></tr>
-  <tr><td>Dijkstra distance</td><td>sa longueur</td><td>une fois, au départ</td><td>le plus court en kilomètres, sans regarder le trafic</td></tr>
-  <tr><td>Dijkstra trafic actuel (chemin figé)</td><td>son temps au moment du départ</td><td>une fois, au départ</td><td>un GPS consulté au départ, puis plus jamais</td></tr>
-  <tr><td>Dijkstra recalculé (trafic actuel), dit « GPS »</td><td>son temps actuel</td><td>à chaque carrefour</td><td>une appli de navigation qui recalcule en route ; c'est la <b>référence</b> à battre</td></tr>
-  <tr><td>Dijkstra recalculé (prédictions ANN)</td><td>son temps prévu par l'ANN à 5 min</td><td>à chaque carrefour</td><td>un GPS qui anticipe les 5 prochaines minutes</td></tr>
-  <tr><td>Dijkstra recalculé (prédiction parfaite t + 5)</td><td>son vrai temps 5 min plus tard</td><td>à chaque carrefour</td><td>impossible en réalité ; mesure ce qu'apporterait une prédiction à 5 min sans aucune erreur</td></tr>
-  <tr><td>Oracle (futur connu)</td><td>son vrai temps au moment exact où le véhicule l'atteindra</td><td>à chaque carrefour</td><td>impossible en réalité ; c'est la <b>borne</b> : aucune méthode ne peut faire mieux</td></tr>
-  <tr><td>D3QN résiduel (notre agent)</td><td>Dijkstra + correction apprise (section 4.2)</td><td>décision à chaque carrefour</td><td>un chauffeur qui suit le GPS mais a appris quand s'en écarter</td></tr>
-  <tr><td>A priori seul (f = 0)</td><td>la partie Dijkstra de l'agent, sans la correction apprise</td><td>à chaque carrefour</td><td>sert à mesurer ce que l'apprentissage apporte vraiment</td></tr>
+  <tr><th>Source</th><th>Ce que nous en tirons</th><th>Usage dans le projet</th></tr>
+  <tr><td><b>OpenStreetMap</b> (via osmnx)</td><td>routes de Tunis, Ariana, Ben Arous et Manouba : longueur, vitesse limite, nombre de voies, feux, stops, cédez-le-passage</td><td>construire le réseau routier sur lequel tout repose</td></tr>
+  <tr><td><b>TomTom</b> (calcul d'itinéraire)</td><td>temps de parcours réels sur 20 trajets, un jeudi à 8 h ; en ligne, jusqu'à 3 itinéraires avec le trafic du moment</td><td>caler le simulateur ; proposer des itinéraires réels dans l'application</td></tr>
+  <tr><td><b>OpenRouteService</b></td><td>recherche d'adresses, itinéraires de secours</td><td>application (si TomTom ne répond pas)</td></tr>
+  <tr><td><b>Open-Meteo</b></td><td>pluie actuelle</td><td>augmenter le score de risque d'un itinéraire</td></tr>
+  <tr><td><b>Simulateur</b> (notre code)</td><td>temps de chaque tronçon minute par minute, sur 40 journées</td><td>entraîner et tester l'ANN et l'agent</td></tr>
 </table>
-<p>L'oracle et la prédiction parfaite sont des étalons, pas des méthodes utilisables : si même l'oracle ne gagne
-presque rien sur le GPS, aucune méthode réaliste ne le pourra.</p>
+<p><b>Pourquoi simuler le trafic ?</b> Pour entraîner un ANN et un agent, il faut l'historique du trafic sur chaque
+route, minute par minute. Aucune source gratuite ne le fournit pour la Tunisie : TomTom ne couvre pas le pays pour le
+flux de trafic en direct ni pour les incidents. Nous avons donc construit un simulateur sur le vrai réseau, puis
+vérifié qu'il reproduit les temps mesurés par TomTom.</p>
 
-<h3>1.3 Indicateurs</h3>
-<p>Pour l'ANN : le <b>MAE</b> est l'écart moyen entre prédiction et réalité (en minutes par tronçon), le <b>RMSE</b>
-pénalise davantage les grosses erreurs, et le <b>R²</b> est la part des variations expliquée (1 = parfait). Pour
-comparer deux méthodes sur les mêmes trajets, la valeur <b>p de Wilcoxon</b> est la probabilité d'observer un tel
-écart si les deux se valaient : en dessous de 0,05, l'écart est jugé réel. Les agents RL sont moyennés sur trois
-entraînements (graines) différents.</p>
-
-<h2 id="s2"><span class="num">2</span>Simulateur de trafic sur le réseau réel</h2>
-<h3>2.1 Réseau</h3>
-<p>Le graphe est téléchargé avec <code>osmnx</code> sur les gouvernorats de Tunis, de l'Ariana, de Ben Arous et de la
-Manouba. Nous gardons les routes de l'autoroute à la route tertiaire, bretelles comprises, pour que le graphe reste
-traitable. Les carrefours proches de moins de 15 m sont fusionnés, puis nous ne gardons que la plus grande
-composante fortement connexe en respectant les virages (le demi-tour est interdit sauf dans une impasse). Le réseau
-final compte <b>2 502 carrefours et 5 229 tronçons</b>, avec au plus 6 routes sortantes par carrefour.</p>
-<p>Quand OSM ne donne ni la vitesse ni le nombre de voies, nous prenons une valeur par classe de route. La
-signalisation vient d'OSM (feux, stops, cédez-le-passage) ; deux routes principales qui se croisent sans indication
-reçoivent un feu. On obtient 302 feux, 7 stops, 1 501 cédez-le-passage et 692 carrefours sans conflit.</p>
-
-<h3>2.2 Trafic</h3>
-<p>Le temps de chaque tronçon suit la fonction BPR, <code>t = t_libre × (1 + 0,15 (v/c)⁴)</code>, plafonnée à
-12 × t_libre (v/c : volume sur capacité ; +15 % quand la route est pleine, ×3,4 quand elle reçoit deux fois
-trop de véhicules). La demande varie au fil de la journée, avec une pointe le matin (8 h, vers le centre-ville et le Lac) et
-une le soir (17 h 30, vers l'extérieur), un bruit AR(1) et une baisse le week-end. Environ 150 incidents par jour
-font perdre 55 à 80 % de la capacité d'un tronçon pendant 30 à 90 minutes, et la perte remonte vers l'amont (remontée
-de file). Le véhicule avance minute par minute, à la vitesse du moment, puis attend au feu ou au carrefour.
-Chaque journée est entièrement déterminée par une graine : 30 journées servent à l'entraînement et 10 autres,
-jamais vues, aux tests.</p>
-<p>Un scénario « perturbé » sert de test plus dur : 3,5 fois plus d'incidents, plus longs, des pointes 25 % plus
-chargées et 60 coupures soudaines par jour sur les grands axes (40 à 60 % de capacité perdue en une minute).</p>
+<h3>2.2 Du réseau OSM au simulateur</h3>
+<p>Après nettoyage (carrefours proches fusionnés, routes de l'autoroute à la route tertiaire), le réseau compte
+<b>2 502 carrefours et 5 229 tronçons</b>, avec 302 feux. Sur ce réseau, le simulateur fait varier la demande au fil de
+la journée : une pointe le matin vers le centre et le Lac, une pointe le soir vers l'extérieur, une baisse le week-end
+et environ 150 incidents par jour qui réduisent fortement la capacité d'une route pendant 30 à 90 minutes. Plus une
+route est chargée, plus son temps de parcours augmente (formule classique du génie du trafic).</p>
+<p>Chaque manœuvre a aussi un coût en temps et en <b>points de risque</b> : 1 point pour tourner à droite, 3 points
+pour tourner à gauche sans feu (on coupe le flux d'en face), 1 point de plus en repartant d'un stop, 2 points en
+entrant sur une route où un incident est en cours.</p>
 
 <h3>2.3 Calage sur TomTom</h3>
-<p>Nous avons comparé le simulateur à TomTom sur 20 trajets du Grand Tunis, au départ d'un jeudi à 8 h. Avec les
-vitesses limites brutes d'OSM, nos temps en trafic fluide étaient 13 % trop courts : la vitesse fluide a été réglée
-à 0,87 × la limite. La demande a ensuite été ajustée (facteur 0,741) pour retrouver la congestion de TomTom
-(temps / temps libre = 1,42 à 8 h). Après calage, le rapport temps simulé / temps TomTom vaut 1,00 en moyenne
-(médiane 1,02) et la corrélation entre trajets est r = 0,86.</p>
+<p>Nous avons comparé le simulateur à TomTom sur les 20 trajets mesurés. Deux réglages ont suffi : la vitesse en
+trafic fluide (0,87 × la vitesse limite) et le niveau de la demande. Après calage, le temps simulé vaut en moyenne
+<b>1,00 fois</b> le temps TomTom, et la corrélation entre trajets est <b>r = 0,86</b> : le simulateur donne des durées
+réalistes pour le Grand Tunis.</p>
 
-<h3>2.4 Virages et risque</h3>
-<p>Chaque manoeuvre coûte du temps et des points de risque : 4 s et 1 point pour tourner à droite, 7 s et 1 point
-à gauche à un feu, 7 s et 3 points à gauche sans feu (on coupe le flux d'en face), 1 point de plus en repartant
-d'un stop et 2 points en s'engageant sur un tronçon où un incident est en cours. Un point de risque vaut λ minutes
-dans l'objectif de l'agent. λ dépend du profil choisi dans l'application : 0,2 (rapide), 0,5 (équilibré) ou 1,5 (sûr).</p>
-
-<h2 id="s3"><span class="num">3</span>Prédiction du temps de parcours (ANN)</h2>
-<p>L'ANN est un perceptron multicouche (PyTorch) à deux couches cachées de 128 et 64 neurones (ReLU). Il prend 11
-entrées par tronçon : l'heure (sinus et cosinus), le week-end, le rapport volume / capacité, le rapport temps / temps
-libre actuel et ses variations sur 1 et 5 minutes, le type de route, le sens par rapport au centre, la congestion des
-tronçons en aval et sa variation. Il prédit la variation du rapport temps / temps libre entre t et t + 5 min. Il est
-entraîné sur 21 journées simulées (un quart des tronçons, toutes les 5 minutes), avec un découpage par jours
-(70 / 15 / 15 %), l'optimiseur Adam (taux 10⁻³, lots de 1 024), 25 époques et une perte de Huber.</p>
-<p>Prédire la variation plutôt que le temps lui-même évite au réseau de réapprendre le niveau actuel de congestion,
-qu'il connaît déjà : il se concentre sur ce qui va changer.</p>
-<figure><svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial"><defs><marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5f6368"/></marker></defs><text x="150" y="34" text-anchor="end" font-size="10.5" fill="#3c4043">heure (sin)</text><circle cx="165" cy="30" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="56" text-anchor="end" font-size="10.5" fill="#3c4043">heure (cos)</text><circle cx="165" cy="52" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="78" text-anchor="end" font-size="10.5" fill="#3c4043">week-end</text><circle cx="165" cy="74" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="100" text-anchor="end" font-size="10.5" fill="#3c4043">volume / capacité</text><circle cx="165" cy="96" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="122" text-anchor="end" font-size="10.5" fill="#3c4043">temps / temps libre</text><circle cx="165" cy="118" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="144" text-anchor="end" font-size="10.5" fill="#3c4043">variation 1 min</text><circle cx="165" cy="140" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="166" text-anchor="end" font-size="10.5" fill="#3c4043">variation 5 min</text><circle cx="165" cy="162" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="188" text-anchor="end" font-size="10.5" fill="#3c4043">axe principal</text><circle cx="165" cy="184" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="210" text-anchor="end" font-size="10.5" fill="#3c4043">sens vers le centre</text><circle cx="165" cy="206" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="232" text-anchor="end" font-size="10.5" fill="#3c4043">congestion en aval</text><circle cx="165" cy="228" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="254" text-anchor="end" font-size="10.5" fill="#3c4043">variation aval 4 min</text><circle cx="165" cy="250" r="6" fill="#e8f0fe" stroke="#1a73e8"/><line x1="171" y1="30" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="30" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="30" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="30" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="52" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="52" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="52" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="52" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="74" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="74" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="74" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="74" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="96" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="96" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="96" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="96" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="118" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="118" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="118" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="118" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="140" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="140" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="140" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="140" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="162" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="162" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="162" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="162" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="184" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="184" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="184" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="184" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="206" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="206" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="206" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="206" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="228" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="228" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="228" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="228" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="250" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="250" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="250" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="250" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="40.0" x2="423" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="40.0" x2="423" y2="76.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="40.0" x2="423" y2="113.33333333333333" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="40.0" x2="423" y2="186.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="40.0" x2="423" y2="223.33333333333331" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="40.0" x2="423" y2="260.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="67.5" x2="423" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="67.5" x2="423" y2="76.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="67.5" x2="423" y2="113.33333333333333" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="67.5" x2="423" y2="186.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="67.5" x2="423" y2="223.33333333333331" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="67.5" x2="423" y2="260.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="95.0" x2="423" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="95.0" x2="423" y2="76.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="95.0" x2="423" y2="113.33333333333333" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="95.0" x2="423" y2="186.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="95.0" x2="423" y2="223.33333333333331" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="95.0" x2="423" y2="260.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="122.5" x2="423" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="122.5" x2="423" y2="76.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="122.5" x2="423" y2="113.33333333333333" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="122.5" x2="423" y2="186.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="122.5" x2="423" y2="223.33333333333331" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="122.5" x2="423" y2="260.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="177.5" x2="423" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="177.5" x2="423" y2="76.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="177.5" x2="423" y2="113.33333333333333" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="177.5" x2="423" y2="186.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="177.5" x2="423" y2="223.33333333333331" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="177.5" x2="423" y2="260.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="205.0" x2="423" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="205.0" x2="423" y2="76.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="205.0" x2="423" y2="113.33333333333333" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="205.0" x2="423" y2="186.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="205.0" x2="423" y2="223.33333333333331" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="205.0" x2="423" y2="260.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="232.5" x2="423" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="232.5" x2="423" y2="76.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="232.5" x2="423" y2="113.33333333333333" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="232.5" x2="423" y2="186.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="232.5" x2="423" y2="223.33333333333331" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="232.5" x2="423" y2="260.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="260.0" x2="423" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="260.0" x2="423" y2="76.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="260.0" x2="423" y2="113.33333333333333" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="260.0" x2="423" y2="186.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="260.0" x2="423" y2="223.33333333333331" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="260.0" x2="423" y2="260.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="437" y1="40.0" x2="543" y2="150" stroke="#c6dafc" stroke-width="0.6"/><line x1="437" y1="76.66666666666666" x2="543" y2="150" stroke="#c6dafc" stroke-width="0.6"/><line x1="437" y1="113.33333333333333" x2="543" y2="150" stroke="#c6dafc" stroke-width="0.6"/><line x1="437" y1="186.66666666666666" x2="543" y2="150" stroke="#c6dafc" stroke-width="0.6"/><line x1="437" y1="223.33333333333331" x2="543" y2="150" stroke="#c6dafc" stroke-width="0.6"/><line x1="437" y1="260.0" x2="543" y2="150" stroke="#c6dafc" stroke-width="0.6"/><circle cx="300" cy="40.0" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="300" cy="67.5" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="300" cy="95.0" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="300" cy="122.5" r="7" fill="#d2e3fc" stroke="#1a73e8"/><text x="300" y="154.0" text-anchor="middle" font-size="13" fill="#5f6368">⋮</text><circle cx="300" cy="177.5" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="300" cy="205.0" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="300" cy="232.5" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="300" cy="260.0" r="7" fill="#d2e3fc" stroke="#1a73e8"/><text x="300" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#202124">128 neurones</text><text x="300" y="298" text-anchor="middle" font-size="10" fill="#5f6368">ReLU</text><circle cx="430" cy="40.0" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="430" cy="76.66666666666666" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="430" cy="113.33333333333333" r="7" fill="#d2e3fc" stroke="#1a73e8"/><text x="430" y="154.0" text-anchor="middle" font-size="13" fill="#5f6368">⋮</text><circle cx="430" cy="186.66666666666666" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="430" cy="223.33333333333331" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="430" cy="260.0" r="7" fill="#d2e3fc" stroke="#1a73e8"/><text x="430" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#202124">64 neurones</text><text x="430" y="298" text-anchor="middle" font-size="10" fill="#5f6368">ReLU</text><circle cx="550" cy="150" r="9" fill="#1a73e8"/><text x="565" y="146" font-size="11" font-weight="700" fill="#202124">Δ (temps / temps libre)</text><text x="565" y="161" font-size="10.5" fill="#3c4043">entre t et t + 5 min</text><text x="565" y="185" font-size="10" fill="#5f6368">temps prédit = temps libre ×</text><text x="565" y="198" font-size="10" fill="#5f6368">max(rapport actuel + Δ, 1)</text><text x="165" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#202124">11 entrées</text><text x="165" y="298" text-anchor="middle" font-size="10" fill="#5f6368">par tronçon</text></svg><figcaption>Figure 2. Architecture de l'ANN (perceptron multicouche).</figcaption></figure>
-<div class="lire"><b>Comment lire ce tableau.</b> Les erreurs portent sur le temps de parcours d'un tronçon 5 minutes
-plus tard, en minutes, mesuré sur les journées de test. La première ligne prend tous les exemples. La seconde ne garde
-que les « situations qui évoluent », où le temps change de plus de 5 % du temps libre en 5 minutes : c'est là que
-prévoir est difficile et utile. Plus le MAE et le RMSE sont petits et plus le R² est proche de 1, meilleur est le
-modèle (section 1.3).</div>
+<h3>2.4 Utilisation des données simulées</h3>
 <table>
-  <tr><th>Modèle (journées de test)</th><th class="n">MAE</th><th class="n">RMSE</th><th class="n">R²</th></tr>
-  <tr class="fort"><td>ANN, tous les cas</td><td class="n">0,0047</td><td class="n">0,096</td><td class="n">0,9971</td></tr>
-  <tr class="fort"><td>ANN, situations qui évoluent</td><td class="n">0,0665</td><td class="n">0,492</td><td class="n">0,914</td></tr>
+  <tr><th>Jeu de données</th><th>Contenu</th><th>Rôle</th></tr>
+  <tr><td>Journées d'entraînement</td><td>30 journées simulées</td><td>apprendre l'ANN (21 journées, un quart des tronçons, toutes les 5 min) et l'agent (3 000 trajets)</td></tr>
+  <tr><td>Journées de test</td><td>10 journées jamais vues</td><td>évaluer, sans tricher, sur des journées nouvelles</td></tr>
+  <tr><td>Trajets de test</td><td>400 trajets de 3 à 15 km, 70 % aux heures de pointe</td><td>comparer les modèles sur les mêmes trajets</td></tr>
+  <tr><td>Scénario « perturbé »</td><td>3,5 fois plus d'incidents, pointes plus chargées, coupures soudaines</td><td>tester la robustesse</td></tr>
 </table>
-<p>Sur l'ensemble des journées de test, l'ANN atteint un R² de 0,997. À cinq minutes, le trafic change peu sur la
-plupart des tronçons ; le cas difficile, ce sont les situations qui évoluent (bouchon qui se forme ou se résorbe, c'est-à-dire
-un temps de parcours qui varie de plus de 5 % du temps libre en 5 minutes). Même là, l'ANN garde un R² de 0,914 et une
-erreur absolue moyenne de 0,067 min, soit environ 4 secondes par tronçon.</p>
-<p>Le R² de 0,997 sur tous les cas est flatteur : comme la plupart des tronçons changent peu en 5 minutes, même un
-modèle simple obtient un bon score. La seconde ligne est la plus parlante. Dans les cas difficiles, l'ANN explique
-91 % des variations, avec une erreur moyenne de 4 secondes ; son RMSE (0,49 min, environ 30 s) montre qu'il se trompe
-parfois nettement plus.</p>
-<figure><img src="ann_evaluation_sans_naif.png" style="width:80%"><figcaption>Figure 3. Évaluation de l'ANN sur les journées de test.</figcaption></figure>
 
-<h2 id="s4"><span class="num">4</span>Agent d'apprentissage par renforcement</h2>
-<h3>4.1 État, actions, récompense</h3>
-<p>Un épisode est un trajet : l'agent part d'un carrefour à une heure donnée et doit rejoindre la destination. À
-chaque carrefour, il observe l'état, choisit une route sortante, et le simulateur fait avancer le véhicule jusqu'au
-carrefour suivant, minute par minute, avec le trafic du moment.</p>
-<p><b>Actions.</b> L'action est l'indice de la route sortante, de 0 à 5 (6 routes au plus par carrefour). Un masque
-retire les routes absentes et le demi-tour, sauf dans une impasse.</p>
-<p><b>État.</b> Il compte 68 variables normalisées entre 0 et 1 :</p>
+<h2 id="s3"><span class="num">3</span>Prévoir le trafic : le réseau de neurones (ANN)</h2>
+<h3>3.1 Ce que fait l'ANN</h3>
+<p>Pour chaque tronçon, l'ANN prévoit son temps de parcours <b>5 minutes plus tard</b>. Il regarde :</p>
+<ul>
+  <li>le moment : l'heure de la journée et s'il s'agit d'un week-end ;</li>
+  <li>l'état de la route : sa charge, son ralentissement actuel et la façon dont il a évolué dans les 1 et 5 dernières minutes ;</li>
+  <li>le contexte : le type de route, le sens (vers le centre ou non) et la congestion des routes juste après.</li>
+</ul>
+<p>C'est un réseau à deux couches cachées (128 et 64 neurones). Il prévoit le <i>changement</i> de ralentissement
+plutôt que le temps lui-même : il connaît déjà le niveau actuel et se concentre sur ce qui va évoluer.</p>
+<figure><svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial"><defs><marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5f6368"/></marker></defs><text x="150" y="34" text-anchor="end" font-size="10.5" fill="#3c4043">heure de la journée</text><circle cx="165" cy="30" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="56" text-anchor="end" font-size="10.5" fill="#3c4043">(2 entrées)</text><circle cx="165" cy="52" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="78" text-anchor="end" font-size="10.5" fill="#3c4043">week-end</text><circle cx="165" cy="74" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="100" text-anchor="end" font-size="10.5" fill="#3c4043">volume / capacité</text><circle cx="165" cy="96" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="122" text-anchor="end" font-size="10.5" fill="#3c4043">temps / temps libre</text><circle cx="165" cy="118" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="144" text-anchor="end" font-size="10.5" fill="#3c4043">variation 1 min</text><circle cx="165" cy="140" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="166" text-anchor="end" font-size="10.5" fill="#3c4043">variation 5 min</text><circle cx="165" cy="162" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="188" text-anchor="end" font-size="10.5" fill="#3c4043">axe principal</text><circle cx="165" cy="184" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="210" text-anchor="end" font-size="10.5" fill="#3c4043">sens vers le centre</text><circle cx="165" cy="206" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="232" text-anchor="end" font-size="10.5" fill="#3c4043">congestion en aval</text><circle cx="165" cy="228" r="6" fill="#e8f0fe" stroke="#1a73e8"/><text x="150" y="254" text-anchor="end" font-size="10.5" fill="#3c4043">variation aval 4 min</text><circle cx="165" cy="250" r="6" fill="#e8f0fe" stroke="#1a73e8"/><line x1="171" y1="30" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="30" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="30" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="30" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="52" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="52" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="52" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="52" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="74" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="74" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="74" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="74" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="96" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="96" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="96" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="96" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="118" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="118" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="118" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="118" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="140" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="140" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="140" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="140" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="162" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="162" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="162" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="162" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="184" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="184" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="184" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="184" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="206" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="206" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="206" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="206" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="228" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="228" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="228" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="228" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="250" x2="293" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="250" x2="293" y2="95.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="250" x2="293" y2="177.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="171" y1="250" x2="293" y2="232.5" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="40.0" x2="423" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="40.0" x2="423" y2="76.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="40.0" x2="423" y2="113.33333333333333" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="40.0" x2="423" y2="186.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="40.0" x2="423" y2="223.33333333333331" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="40.0" x2="423" y2="260.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="67.5" x2="423" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="67.5" x2="423" y2="76.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="67.5" x2="423" y2="113.33333333333333" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="67.5" x2="423" y2="186.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="67.5" x2="423" y2="223.33333333333331" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="67.5" x2="423" y2="260.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="95.0" x2="423" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="95.0" x2="423" y2="76.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="95.0" x2="423" y2="113.33333333333333" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="95.0" x2="423" y2="186.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="95.0" x2="423" y2="223.33333333333331" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="95.0" x2="423" y2="260.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="122.5" x2="423" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="122.5" x2="423" y2="76.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="122.5" x2="423" y2="113.33333333333333" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="122.5" x2="423" y2="186.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="122.5" x2="423" y2="223.33333333333331" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="122.5" x2="423" y2="260.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="177.5" x2="423" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="177.5" x2="423" y2="76.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="177.5" x2="423" y2="113.33333333333333" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="177.5" x2="423" y2="186.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="177.5" x2="423" y2="223.33333333333331" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="177.5" x2="423" y2="260.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="205.0" x2="423" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="205.0" x2="423" y2="76.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="205.0" x2="423" y2="113.33333333333333" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="205.0" x2="423" y2="186.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="205.0" x2="423" y2="223.33333333333331" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="205.0" x2="423" y2="260.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="232.5" x2="423" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="232.5" x2="423" y2="76.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="232.5" x2="423" y2="113.33333333333333" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="232.5" x2="423" y2="186.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="232.5" x2="423" y2="223.33333333333331" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="232.5" x2="423" y2="260.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="260.0" x2="423" y2="40.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="260.0" x2="423" y2="76.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="260.0" x2="423" y2="113.33333333333333" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="260.0" x2="423" y2="186.66666666666666" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="260.0" x2="423" y2="223.33333333333331" stroke="#c6dafc" stroke-width="0.6"/><line x1="307" y1="260.0" x2="423" y2="260.0" stroke="#c6dafc" stroke-width="0.6"/><line x1="437" y1="40.0" x2="543" y2="150" stroke="#c6dafc" stroke-width="0.6"/><line x1="437" y1="76.66666666666666" x2="543" y2="150" stroke="#c6dafc" stroke-width="0.6"/><line x1="437" y1="113.33333333333333" x2="543" y2="150" stroke="#c6dafc" stroke-width="0.6"/><line x1="437" y1="186.66666666666666" x2="543" y2="150" stroke="#c6dafc" stroke-width="0.6"/><line x1="437" y1="223.33333333333331" x2="543" y2="150" stroke="#c6dafc" stroke-width="0.6"/><line x1="437" y1="260.0" x2="543" y2="150" stroke="#c6dafc" stroke-width="0.6"/><circle cx="300" cy="40.0" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="300" cy="67.5" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="300" cy="95.0" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="300" cy="122.5" r="7" fill="#d2e3fc" stroke="#1a73e8"/><text x="300" y="154.0" text-anchor="middle" font-size="13" fill="#5f6368">⋮</text><circle cx="300" cy="177.5" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="300" cy="205.0" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="300" cy="232.5" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="300" cy="260.0" r="7" fill="#d2e3fc" stroke="#1a73e8"/><text x="300" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#202124">128 neurones</text><text x="300" y="298" text-anchor="middle" font-size="10" fill="#5f6368">ReLU</text><circle cx="430" cy="40.0" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="430" cy="76.66666666666666" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="430" cy="113.33333333333333" r="7" fill="#d2e3fc" stroke="#1a73e8"/><text x="430" y="154.0" text-anchor="middle" font-size="13" fill="#5f6368">⋮</text><circle cx="430" cy="186.66666666666666" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="430" cy="223.33333333333331" r="7" fill="#d2e3fc" stroke="#1a73e8"/><circle cx="430" cy="260.0" r="7" fill="#d2e3fc" stroke="#1a73e8"/><text x="430" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#202124">64 neurones</text><text x="430" y="298" text-anchor="middle" font-size="10" fill="#5f6368">ReLU</text><circle cx="550" cy="150" r="9" fill="#1a73e8"/><text x="565" y="146" font-size="11" font-weight="700" fill="#202124">Δ (temps / temps libre)</text><text x="565" y="161" font-size="10.5" fill="#3c4043">entre t et t + 5 min</text><text x="565" y="185" font-size="10" fill="#5f6368">temps prédit = temps libre ×</text><text x="565" y="198" font-size="10" fill="#5f6368">max(rapport actuel + Δ, 1)</text><text x="165" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#202124">11 entrées</text><text x="165" y="298" text-anchor="middle" font-size="10" fill="#5f6368">par tronçon</text></svg><figcaption>Figure 2. Architecture de l'ANN (perceptron multicouche).</figcaption></figure>
+
+<h3>3.2 Évaluation</h3>
+<div class="lire"><b>Comment lire ce tableau.</b> Le MAE est l'erreur moyenne (en minutes par tronçon), le RMSE pèse
+plus les grosses erreurs, le R² est la part des variations expliquée (1 = parfait). La seconde ligne ne garde que
+les situations difficiles, où le temps change nettement en 5 minutes (bouchon qui se forme ou se résorbe).</div>
 <table>
-  <tr><th>Partie</th><th>Variables</th><th class="n">Nombre</th></tr>
-  <tr><td>Générale</td><td>position (x, y), destination (x, y), direction vers la destination (2), heure (sinus, cosinus)</td><td class="n">8</td></tr>
-  <tr><td>Par route sortante</td><td>route valide, mène à la destination, carrefour déjà visité, temps actuel du tronçon,
-  temps prédit par l'ANN, temps restant jusqu'à la destination (vitesse libre, trafic actuel, prédictions ANN),
-  ralentissement du virage, points de risque de la manoeuvre</td><td class="n">10 × 6 = 60</td></tr>
+  <tr><th>ANN, journées de test</th><th class="n">MAE (min)</th><th class="n">RMSE (min)</th><th class="n">R²</th></tr>
+  <tr><td>Tous les cas</td><td class="n">0,0047</td><td class="n">0,096</td><td class="n">0,997</td></tr>
+  <tr class="fort"><td>Situations qui évoluent</td><td class="n">0,0665</td><td class="n">0,492</td><td class="n">0,914</td></tr>
 </table>
-<p><b>Récompense.</b> Elle traduit l'objectif « arriver vite et sans manoeuvre dangereuse » :</p>
+<p>Le R² de 0,997 sur tous les cas est flatteur, car la plupart des routes changent peu en 5 minutes. La ligne utile
+est la seconde : dans les cas difficiles, l'ANN explique 91 % des variations, avec une erreur moyenne d'environ
+4 secondes par tronçon, mais il peut parfois se tromper d'une trentaine de secondes.</p>
+<figure><img src="ann_evaluation_sans_naif.png" style="width:72%"><figcaption>Figure 3. Évaluation de l'ANN sur les journées de test.</figcaption></figure>
+
+<h2 id="s4"><span class="num">4</span>L'agent RL : sa priorité et sa décision</h2>
+<h3>4.1 La priorité de l'agent</h3>
+<p>L'agent cherche à <b>arriver vite en évitant les manœuvres dangereuses</b>. Concrètement, il minimise le coût
+d'un trajet :</p>
+<div class="encadre"><b>coût = temps du trajet (min) + λ × points de risque</b></div>
+<p>Le poids λ traduit le choix du conducteur dans l'application : 0,2 pour le profil <i>rapide</i>, 0,5 pour
+<i>équilibré</i>, 1,5 pour <i>sûr</i>. Avec le profil sûr, un virage à gauche sans feu (3 points) « coûte » 4,5 minutes :
+l'agent accepte un petit détour pour l'éviter. Avec le profil rapide, il ne coûte que 0,6 minute.</p>
+<p>Pendant l'apprentissage, cette priorité est traduite en récompenses :</p>
 <table>
-  <tr><th>Événement</th><th class="n">Récompense</th><th>Rôle</th></tr>
-  <tr><td>Chaque minute de trajet (virage et attente au carrefour compris)</td><td class="n">−1</td><td>aller vite</td></tr>
-  <tr><td>Chaque point de risque de la manoeuvre</td><td class="n">−λ</td><td>éviter les manoeuvres dangereuses (λ = 0,2, 0,5 ou 1,5)</td></tr>
+  <tr><th>Événement</th><th class="n">Récompense</th><th>Ce que l'agent apprend</th></tr>
+  <tr><td>Chaque minute de trajet</td><td class="n">−1</td><td>aller vite</td></tr>
+  <tr><td>Chaque point de risque</td><td class="n">−λ</td><td>éviter les manœuvres dangereuses</td></tr>
   <tr><td>Arrivée à destination</td><td class="n">+20</td><td>terminer le trajet</td></tr>
   <tr><td>Retour sur un carrefour déjà visité</td><td class="n">−5</td><td>ne pas tourner en rond</td></tr>
 </table>
-<p>L'épisode s'arrête à l'arrivée ou après 160 tronçons. Pour l'apprentissage, la récompense est multipliée par 0,1.
-Avec cette définition, la somme des récompenses d'un trajet qui arrive sans repasser par un carrefour vaut −(durée + λ × risque) + 20 : maximiser la
-récompense revient exactement à minimiser le coût du profil choisi. La variante « ponctualité » (partie 8) réduit
-le poids du temps à 0,2 par minute et ajoute, à l'arrivée, +15 si l'on est avant l'heure limite, sinon −1 par
-minute de retard.</p>
+<p>Maximiser la somme des récompenses revient donc exactement à minimiser le coût ci-dessus.</p>
 
-<h3>4.2 D3QN résiduel</h3>
-<p>Nous avons d'abord essayé un DQN et un D3QN (Double et Dueling DQN) classiques. Sur la grille, ils restaient
-2 à 4 % plus lents qu'un GPS : ils devaient réapprendre à trouver un plus court chemin. L'agent retenu part donc d'un
-Dijkstra et n'apprend que des corrections :</p>
-<p style="text-align:center"><code>Q(s, a) = 0,1 × a_priori(s, a) + f_θ(s, a)</code></p>
-<p>En clair : pour chaque route possible a au carrefour s, la note Q de la route est la somme de deux parts. La
-première, l'a priori, est ce que dirait un GPS : moins le temps restant estimé par cette route est long, plus la
-note est haute. La seconde, f_θ, est la correction apprise par le réseau de neurones (θ désigne ses poids). Le
-facteur 0,1 ramène l'a priori à l'échelle des récompenses, elles aussi multipliées par 0,1. L'agent prend la route
-de note la plus haute.</p>
-<p>L'a priori vaut −(temps prédit du tronçon + temps restant calculé par Dijkstra sur les prédictions de l'ANN +
-ralentissement du virage + λ × risque). Le réseau f_θ a l'architecture d'un D3QN (tronc 128-128, têtes valeur et
-avantage de 64 neurones). La dernière couche de la tête avantage part de zéro, si bien que l'agent commence
-exactement comme Dijkstra. Une pénalité porte sur la partie de f_θ qui dépend de l'action, pour qu'il ne s'écarte de
-Dijkstra que lorsque c'est payant de façon répétée. Comme les épisodes sont finis, γ = 1. L'entraînement dure
-3 000 épisodes (Adam, taux 10⁻⁴, lots de 64, mémoire de 50 000 transitions, ε de 0,2 à 0,02), pour trois graines.</p>
-
-<h2 id="s5"><span class="num">5</span>Résultats sur le temps de trajet</h2>
-<p>Toutes les méthodes sont évaluées sur les mêmes 400 trajets de test (3 à 15 km, 70 % des départs en pointe,
-10 journées jamais vues). Les agents sont moyennés sur trois graines.</p>
-<div class="lire"><b>Comment lire ce tableau.</b> Chaque ligne est une méthode (tableau de la section 1.2),
-chaque case le temps moyen en minutes sur les 400 trajets : plus c'est bas, mieux c'est. La colonne « Normal »
-correspond au trafic habituel, la colonne « Perturbé » au scénario plus difficile décrit en section 2.2. Trois
-comparaisons comptent : notre agent (en gras) face au GPS, c'est-à-dire le Dijkstra recalculé sur le trafic actuel ;
-le GPS face à l'oracle, qui dit combien on pouvait gagner au mieux ; et le GPS face au Dijkstra distance, qui montre
-l'intérêt de tenir compte du trafic.</div>
-<table>
-  <tr><th>Méthode (temps moyen, min)</th><th class="n">Normal</th><th class="n">Perturbé</th></tr>
-  <tr><td>Dijkstra distance</td><td class="n">19,48</td><td class="n">23,51</td></tr>
-  <tr><td>Dijkstra trafic actuel (chemin figé au départ)</td><td class="n">17,52</td><td class="n">20,20</td></tr>
-  <tr><td>Dijkstra recalculé à chaque carrefour (trafic actuel, type GPS)</td><td class="n">17,47</td><td class="n">19,88</td></tr>
-  <tr><td>Dijkstra recalculé (prédictions ANN)</td><td class="n">17,48</td><td class="n">19,87</td></tr>
-  <tr class="fort"><td>D3QN résiduel + ANN</td><td class="n">17,84</td><td class="n">20,25</td></tr>
-  <tr><td>Oracle (trafic futur connu)</td><td class="n">17,30</td><td class="n">19,69</td></tr>
-</table>
-<p>Lecture en scénario normal : le GPS met en moyenne 17,47 min et l'oracle 17,30 min. Même en connaissant tout
-le trafic futur, on ne gagne donc que 0,17 min, environ 10 secondes. Notre agent met 17,84 min.</p>
-<p>L'agent arrive dans 99,9 % des cas. Il fait 8 à 14 % mieux que le plus court chemin en distance, mais il reste
-2,5 % derrière le Dijkstra recalculé (0,44 min en comptant une pénalité pour le trajet non terminé, soit 17,91 min
-contre 17,47 ; p de Wilcoxon = 3·10⁻²⁵, donc un écart certain). Trajet par trajet, il fait mieux que le GPS sur
-5,75 % des trajets et moins bien sur 42 % ; il fait jeu égal sur les autres. Surtout, ce GPS n'est qu'à 1 % de
-l'oracle, qui connaît pourtant tout le trafic futur. Sur le temps moyen, il n'y avait donc presque rien à gagner,
-quel que soit l'agent. Les sections suivantes cherchent où un agent peut quand même apporter quelque chose.</p>
-<figure><img src="../../resultats/osm/comparaison_temps.png" style="width:85%"><figcaption>Figure 4. Temps moyen sur les 400 trajets de test, scénario normal.</figcaption></figure>
-
-<h2 id="s6"><span class="num">6</span>Où un agent peut-il gagner ? Diagnostic de marge</h2>
-<p>Avant de modifier l'agent, nous avons mesuré la marge disponible par type de situation, sans RL. Sur les 400
-trajets de test de chaque scénario, nous comparons au Dijkstra recalculé sur le trafic actuel : le Dijkstra recalculé
-sur les prédictions de l'ANN, le Dijkstra recalculé sur les vrais temps à t + 5 (prédiction parfaite à 5 minutes) et
-l'oracle. Les trajets sont classés par heure (pointe ou creuse), par longueur (plus ou moins de 8 km à vol d'oiseau)
-et selon qu'un incident est actif ou non, pendant le trajet, sur le plus court chemin du départ.</p>
-<div class="lire"><b>Comment lire la figure et le tableau.</b> Les 400 trajets sont répartis en catégories (une ligne
-par catégorie ; un même trajet peut appartenir à plusieurs, par exemple « pointe » et « long »). « Trajets » donne le
-nombre de trajets de la catégorie et « Temps GPS » le temps moyen du Dijkstra recalculé, qui sert de référence. Les
-colonnes « Gain » disent de combien chaque méthode est plus rapide que ce GPS, en pourcentage : un gain positif
-signifie plus rapide, un gain négatif plus lent. Le gain de l'oracle est le maximum atteignable. La dernière colonne
-donne la part des trajets où l'oracle fait gagner plus d'une minute, c'est-à-dire où un meilleur choix aurait
-vraiment compté pour le conducteur.</div>
-<figure><img src="fig_diagnostic.png" style="width:100%"><figcaption>Figure 5. Gain de l'oracle et du Dijkstra sur prédictions ANN par rapport au Dijkstra recalculé, par catégorie (400 trajets par scénario).</figcaption></figure>
-<table>
-  <tr><th>Catégorie (scénario normal)</th><th class="n">Trajets</th><th class="n">Temps GPS (min)</th><th class="n">Gain ANN</th><th class="n">Gain prédiction parfaite t+5</th><th class="n">Gain oracle</th><th class="n">Oracle gagne &gt; 1 min</th></tr>
-  <tr><td>Tous</td><td class="n">400</td><td class="n">17,47</td><td class="n">−0,01 %</td><td class="n">0,07 %</td><td class="n">0,99 % (0,17 min)</td><td class="n">7 %</td></tr>
-  <tr><td>Pointe</td><td class="n">321</td><td class="n">17,97</td><td class="n">−0,02 %</td><td class="n">0,08 %</td><td class="n">1,02 %</td><td class="n">7 %</td></tr>
-  <tr><td>Longs (≥ 8 km)</td><td class="n">244</td><td class="n">21,11</td><td class="n">−0,02 %</td><td class="n">0,07 %</td><td class="n">0,98 %</td><td class="n">9 %</td></tr>
-  <tr class="fort"><td>Incident sur le chemin</td><td class="n">36</td><td class="n">22,47</td><td class="n">0,08 %</td><td class="n">0,60 %</td><td class="n">2,45 % (0,55 min)</td><td class="n">17 %</td></tr>
-  <tr><td>Perturbé, tous</td><td class="n">400</td><td class="n">19,88</td><td class="n">0,03 %</td><td class="n">0,09 %</td><td class="n">0,95 %</td><td class="n">7 %</td></tr>
-  <tr><td>Perturbé, incident sur le chemin</td><td class="n">144</td><td class="n">22,66</td><td class="n">0,03 %</td><td class="n">0,14 %</td><td class="n">1,14 %</td><td class="n">10 %</td></tr>
-</table>
-<p>Exemple de lecture, ligne « Incident sur le chemin » : 36 trajets sont concernés ; le GPS y met 22,47 min ;
-l'ANN ferait gagner 0,08 %, une prédiction parfaite à 5 min 0,60 %, et l'oracle 2,45 %, soit 0,55 min. Pour 17 % de
-ces trajets, l'oracle fait gagner plus d'une minute.</p>
-<p>La marge est faible partout. L'oracle gagne environ 1 % dans chaque catégorie, et le Dijkstra sur prédictions
-de l'ANN ne gagne rien (moins de 0,2 %). Une prédiction parfaite à 5 minutes ne ferait guère mieux (0,07 %) : sur des
-trajets de 17 à 20 minutes, connaître les 5 prochaines minutes ne suffit pas. Le seul endroit où l'on voit une marge
-est le cas d'un incident sur le chemin, en scénario normal : 2,45 % (0,55 min) pour l'oracle. Mais ce cas ne
-concerne que 9 % des trajets. Curieusement, le scénario perturbé, avec beaucoup plus d'incidents, laisse moins de
-marge (1,1 %) : quand les incidents sont partout, les détours sont aussi touchés.</p>
-<div class="encadre">Conclusion du diagnostic : sur le temps moyen, aucun agent ne peut gagner plus d'environ 1 %, même avec
-une connaissance parfaite du futur. Pour que le RL serve à quelque chose, il faut lui donner un objectif que
-Dijkstra, qui additionne des coûts, optimise mal. C'est ce qui a motivé l'objectif de ponctualité (section 8).</div>
-
-<h2 id="s7"><span class="num">7</span>Poids du risque en entrée de l'agent</h2>
-<h3>7.1 Le problème</h3>
-<p>L'agent avait été entraîné avec un poids du risque fixe, λ = 0,5. Dans l'application, le profil change λ
-(0,2, 0,5 ou 1,5) au moment de l'inférence, sans que l'agent le sache. Ses corrections f_θ, apprises pour
-λ = 0,5, étaient donc appliquées à un autre objectif. De plus, le code modifiait la variable globale de
-configuration pendant le calcul.</p>
-<p>Nous avons ajouté λ à l'état de l'agent (divisé par 1,5 pour rester entre 0 et 1) et l'avons tiré au hasard parmi
-les trois profils à chaque épisode d'entraînement. À l'inférence, λ est transmis à l'environnement
-(<code>reset(poids_risque=…)</code>) sans toucher à la configuration globale. Les options de l'état sont enregistrées
-avec le modèle : un ancien modèle se charge toujours, avec un état inchangé.</p>
-
-<h3>7.2 Un défaut de l'a priori</h3>
-<p>Les premiers essais ont révélé un défaut plus gênant. L'a priori ne comptait λ × risque que pour la manoeuvre
-immédiate, pas pour les suivantes. Avec λ = 1,5, un virage à gauche sans feu coûte 4,5 minutes : l'agent préférait
-alors le repousser au carrefour suivant, puis au suivant, et finissait par tourner en rond. Sur un premier test de
-12 trajets, l'a priori seul n'arrivait à destination que dans 92 % des cas. L'agent utilisé par l'application avec le
-profil « sûr » avait le même défaut. Pour les nouveaux agents, l'a priori est maintenant un Dijkstra sur
-« temps + λ × risque » de toutes les manoeuvres jusqu'à la destination, ce qui le rend cohérent avec l'objectif.</p>
-
-<h3>7.3 Résultats</h3>
-<p>Chaque trajet de test reçoit un profil tiré au hasard. On compare le coût que le profil cherche à minimiser,
-temps + λ × risque, sur les 400 trajets du scénario normal (agents : moyenne de 3 graines).</p>
-<div class="lire"><b>Comment lire ce tableau.</b> La colonne principale est « Coût du profil », en minutes
-équivalentes (temps + λ × risque) : plus c'est bas, mieux la méthode respecte le profil demandé. Les
-colonnes suivantes le décomposent : temps moyen en minutes, risque moyen en points par trajet, et part des trajets
-arrivés à destination. Dans les lignes, « myope » désigne l'ancien a priori, qui ne comptait le risque que de la
-manœuvre immédiate ; « corrigé » désigne le nouvel a priori, qui compte le risque de toutes les manœuvres jusqu'à la
-destination (section 7.2) ; « f = 0 » veut dire sans la correction apprise, donc sans apprentissage.</div>
-<table>
-  <tr><th>Méthode</th><th class="n">Coût du profil</th><th class="n">Temps (min)</th><th class="n">Risque</th><th class="n">Arrivée</th></tr>
-  <tr><td>Dijkstra recalculé (trafic actuel, ignore le risque)</td><td class="n">24,07</td><td class="n">17,47</td><td class="n">8,99</td><td class="n">100 %</td></tr>
-  <tr><td>D3QN résiduel actuel (λ = 0,5 à l'entraînement, a priori myope)</td><td class="n">25,96</td><td class="n">18,66</td><td class="n">9,56</td><td class="n">99,9 %</td></tr>
-  <tr><td>A priori myope seul (f = 0)</td><td class="n">31,02</td><td class="n">18,26</td><td class="n">11,56</td><td class="n">96,5 %</td></tr>
-  <tr class="fort"><td>A priori corrigé seul (f = 0)</td><td class="n">22,56</td><td class="n">18,22</td><td class="n">6,67</td><td class="n">100 %</td></tr>
-  <tr><td>D3QN résiduel avec λ en entrée</td><td class="n">22,75</td><td class="n">18,24</td><td class="n">6,90</td><td class="n">99,9 %</td></tr>
-</table>
-<p>Exemple de lecture : le GPS roule le plus vite (17,47 min) mais prend beaucoup de risques (8,99 points), d'où
-un coût de 24,07. L'a priori corrigé roule 0,75 min de plus mais évite des manœuvres (6,67 points), d'où un coût plus
-bas, 22,56 : c'est lui qui respecte le mieux l'arbitrage entre temps et risque demandé par les profils.</p>
-<p>L'agent avec λ en entrée fait nettement mieux que l'agent actuel : −12 % de coût et −28 % de risque
-(p de Wilcoxon &lt; 10⁻³⁵). Face au Dijkstra recalculé, il réduit le coût de 5,5 % (p = 2·10⁻²²) en roulant
-0,8 min de plus mais avec beaucoup moins de manoeuvres risquées. Ce gain ne vient pourtant pas de l'apprentissage :
-l'a priori corrigé seul, sans aucune correction apprise, fait un peu mieux encore (22,56 contre 22,75,
-p = 3·10⁻⁷). Le progrès tient à la correction de l'a priori. Les résultats du scénario perturbé vont dans le même
-sens (25,66 pour l'a priori seul, 25,80 pour l'agent, 27,31 pour le Dijkstra recalculé).</p>
-
-<h2 id="s8"><span class="num">8</span>Objectif ponctualité</h2>
-<h3>8.1 Principe</h3>
-<p>Chaque épisode reçoit une heure limite d'arrivée : départ + facteur × temps estimé au départ, ce temps étant
-celui d'un Dijkstra sur le trafic actuel (ce que connaît une application quand l'utilisateur part). Deux variables
-s'ajoutent à l'état : le temps restant avant l'heure limite et l'écart entre ce temps et le meilleur temps restant
-estimé. La récompense devient : −0,2 par minute, −λ par point de risque, +15 à l'arrivée avant l'heure limite,
-et −1 par minute de retard sinon (plus le bonus d'arrivée habituel). L'a priori Dijkstra résiduel est conservé.
-Cet objectif n'est pas additif : arriver 1 minute en avance ou 5 minutes en avance rapporte la même chose, alors
-qu'une minute de retard coûte. Un Dijkstra ne sait pas l'optimiser directement.</p>
-
-<h3>8.2 Réglage de l'heure limite</h3>
-<p>Une mesure préalable montre que l'estimation au départ est très fiable sur ce simulateur : le rapport temps réel /
-temps estimé du Dijkstra recalculé a une médiane de 1,00 et un 90ᵉ centile de 1,03 (1,07 en scénario perturbé).
-Avec un facteur tiré entre 1,0 et 1,3, le Dijkstra recalculé arrive déjà à l'heure dans environ 95 % des cas : il
-reste peu de place. Nous évaluons donc deux plages d'heures limites, une plage souple (facteur de 1,0 à 1,3) et une
-plage serrée (0,95 à 1,10), où l'heure limite est réellement en jeu. L'entraînement couvre les deux (0,95 à 1,3).
-Les heures limites sont les mêmes pour toutes les méthodes.</p>
-
-<h3>8.3 Résultats</h3>
-<div class="lire"><b>Comment lire ce tableau.</b> Les quatre premières colonnes de chiffres donnent la part des trajets
-arrivés avant l'heure limite (plus c'est haut, mieux c'est), pour chaque scénario et chaque plage d'heure limite :
-« souple » laisse jusqu'à 30 % de marge sur le temps estimé au départ, « serrée » au plus 10 %, voire moins que le
-temps estimé (section 8.2). Les trois dernières colonnes rappellent le prix payé en scénario normal : temps moyen,
-90ᵉ centile (durée des trajets les plus longs) et risque moyen en points.</div>
-<table>
-  <tr><th rowspan="2">Méthode</th><th class="n" colspan="2">Normal : à l'heure</th><th class="n" colspan="2">Perturbé : à l'heure</th><th class="n" rowspan="2">Temps moyen (normal)</th><th class="n" rowspan="2">90ᵉ centile</th><th class="n" rowspan="2">Risque</th></tr>
-  <tr><th class="n">souple</th><th class="n">serrée</th><th class="n">souple</th><th class="n">serrée</th></tr>
-  <tr><td>Dijkstra recalculé (trafic actuel)</td><td class="n">95,3 %</td><td class="n">66,3 %</td><td class="n">93,3 %</td><td class="n">68,3 %</td><td class="n">17,47</td><td class="n">25,98</td><td class="n">8,99</td></tr>
-  <tr><td>Dijkstra recalculé (prédictions ANN)</td><td class="n">95,5 %</td><td class="n">66,3 %</td><td class="n">93,0 %</td><td class="n">68,3 %</td><td class="n">17,48</td><td class="n">25,98</td><td class="n">9,00</td></tr>
-  <tr><td>D3QN résiduel actuel</td><td class="n">80,6 %</td><td class="n">50,5 %</td><td class="n">80,5 %</td><td class="n">53,4 %</td><td class="n">18,66</td><td class="n">28,20</td><td class="n">9,56</td></tr>
-  <tr><td>A priori corrigé seul (f = 0)</td><td class="n">85,3 %</td><td class="n">49,3 %</td><td class="n">85,0 %</td><td class="n">51,0 %</td><td class="n">18,22</td><td class="n">27,46</td><td class="n">6,67</td></tr>
-  <tr><td>D3QN résiduel, λ en entrée</td><td class="n">84,3 %</td><td class="n">49,2 %</td><td class="n">84,2 %</td><td class="n">51,0 %</td><td class="n">18,24</td><td class="n">27,57</td><td class="n">6,90</td></tr>
-  <tr class="fort"><td>D3QN résiduel, ponctualité</td><td class="n">85,2 %</td><td class="n">50,4 %</td><td class="n">85,4 %</td><td class="n">53,0 %</td><td class="n">18,18</td><td class="n">27,24</td><td class="n">7,02</td></tr>
-  <tr><td>Oracle (futur connu)</td><td class="n">97,0 %</td><td class="n">70,5 %</td><td class="n">94,3 %</td><td class="n">71,8 %</td><td class="n">17,30</td><td class="n">25,81</td><td class="n">9,33</td></tr>
-</table>
-<p>Exemple de lecture : avec une heure limite souple en scénario normal, le GPS arrive à l'heure dans 95,3 % des cas,
-l'oracle dans 97,0 % et l'agent « ponctualité » dans 85,2 %. Cet agent fait autant que l'a priori seul (85,3 %), ce
-qui montre que l'apprentissage n'a rien ajouté.</p>
-<p>L'objectif ponctualité n'apporte pas de gain mesurable. Face à l'a priori seul, qui fait le même arbitrage entre
-temps et risque, l'agent gagne entre 0 et 2 points d'arrivée à l'heure selon la plage et le scénario, sans que
-l'écart soit significatif (p de Wilcoxon entre 0,34 et 0,98) ; il prend en revanche un peu plus de risque
-(p &lt; 10⁻¹⁰). Les trois graines donnent des résultats très proches (84,8 à 86,5 % en plage souple).</p>
-<p>Il est aussi moins ponctuel que le Dijkstra recalculé : −10 points en plage souple (p = 9·10⁻¹¹), −16 points
-en plage serrée. La raison est le risque : l'agent évite les virages à gauche sans feu et les stops (7,0 points de
-risque par trajet contre 9,0), au prix de 0,7 min de trajet. Même avec le profil le moins prudent (λ = 0,2), le
-Dijkstra reste devant (95,2 % contre 91,5 %). Sur ce simulateur, le temps réel s'écarte trop peu de l'estimation
-au départ pour qu'une stratégie tournée vers l'heure limite fasse la différence.</p>
-
-<h2 id="s9"><span class="num">9</span>IA explicable (XAI)</h2>
-<p>Les deux modèles appris sont des réseaux de neurones. Nous avons cherché à savoir sur quoi ils s'appuient, avec le
-script <code>experiences/expliquer.py</code> (sorties dans <code>resultats/osm/xai/</code>).</p>
-
-<h3>9.1 L'ANN : quelles entrées comptent ?</h3>
-<p>Deux méthodes, sur 40 000 exemples des journées de test (erreur moyenne 0,31 s par tronçon, 4,33 s sur les 4 %
-de situations qui évoluent) :</p>
+<h3>4.2 Ce que l'agent voit et ce qu'il peut faire</h3>
+<p><b>Actions.</b> À chaque carrefour, l'agent choisit l'une des routes sortantes (6 au plus). Les routes qui
+n'existent pas et le demi-tour sont interdits, sauf dans une impasse.</p>
+<p><b>Observation.</b> Avant de choisir, il voit sa position, la destination et l'heure, et pour chaque route
+possible :</p>
 <ul>
-  <li><b>Importance par permutation</b> : on mélange une entrée entre les exemples et on mesure la hausse de l'erreur.
-  Seule l'entrée du réseau est mélangée ; le rapport temps / temps libre actuel sert aussi à reconstruire la
-  prédiction, et cette partie-là est gardée intacte, sinon il écraserait tout le reste.</li>
-  <li><b>SHAP</b> (DeepExplainer) : la contribution de chaque entrée à chaque prédiction, sur 1 500 exemples, par
-  rapport à une référence de 300 exemples.</li>
+  <li>le temps de cette route maintenant et dans 5 minutes (prévision de l'ANN) ;</li>
+  <li>le temps restant jusqu'à la destination si l'on prend cette route ;</li>
+  <li>le temps perdu et les points de risque du virage ;</li>
+  <li>si elle mène directement à la destination ou ramène sur un carrefour déjà visité.</li>
 </ul>
-<figure><img src="../../resultats/osm/xai/xai_ann_permutation.png" style="width:88%"><figcaption>Figure 6. Hausse de l'erreur de l'ANN quand une entrée est mélangée.</figcaption></figure>
-<figure><img src="../../resultats/osm/xai/xai_ann_shap.png" style="width:80%"><figcaption>Figure 7. Valeurs SHAP de l'ANN (un point par exemple ; couleur = valeur de l'entrée).</figcaption></figure>
-<p>Les deux méthodes s'accordent. L'ANN s'appuie d'abord sur l'heure (sinus et cosinus), puis sur le niveau de
-congestion actuel et le rapport volume / capacité. L'effet de la congestion actuelle est négatif (corrélation −0,39
-entre sa valeur et sa valeur SHAP) : un tronçon très chargé a tendance à se dégager, c'est un retour vers la moyenne.
-Les variations récentes (sur 1 et 5 minutes, et en aval sur 4 minutes) agissent dans le bon sens (corrélations
-+0,41 à +0,71 : une hausse récente annonce une hausse), mais peu. Le week-end ne sert à rien, car les journées de test
-sont des jours ouvrés. L'ANN apprend donc surtout le profil de la journée et un léger retour vers la moyenne,
-beaucoup moins la dynamique à court terme.</p>
 
-<h3>9.2 L'agent : quand et pourquoi s'écarte-t-il de Dijkstra ?</h3>
-<p>Le D3QN résiduel se prête bien à l'explication, puisque sa valeur Q se sépare en deux parts lisibles : l'a priori
-(Dijkstra) et la correction apprise f. Nous avons rejoué 150 trajets de test (λ tiré au hasard par trajet) et
-enregistré chaque décision.</p>
-<div class="lire"><b>Comment lire ce tableau.</b> « Décisions » compte les carrefours traversés sur les 150 trajets ;
-« dont avec un choix » ne garde que les carrefours où plusieurs routes étaient possibles. « f change le choix de
-l'a priori » est la part de ces décisions où la correction apprise fait prendre une autre route que celle de
-Dijkstra : c'est la mesure directe de l'influence de l'apprentissage. Les deux écarts-types disent combien chaque part
-de la note Q varie d'une route à l'autre : la part qui varie le plus est celle qui départage les routes, donc celle
-qui décide.</div>
+<h3>4.3 Comment se fait la décision</h3>
+<p>À chaque carrefour, l'agent donne une <b>note Q</b> à chaque route possible et prend celle qui a la meilleure
+note. Cette note a deux parts :</p>
+<div class="encadre"><b>note Q = avis du GPS + correction apprise</b></div>
+<ul>
+  <li><b>L'avis du GPS</b> (appelé « a priori ») : le coût estimé si l'on prend cette route puis le meilleur chemin
+  jusqu'à la destination (calculé par Dijkstra sur les prévisions de l'ANN), virages et risque compris. Moins c'est
+  cher, meilleure est la note.</li>
+  <li><b>La correction apprise</b> : un réseau de neurones (de type D3QN) qui, au fil de 3 000 trajets simulés, apprend
+  dans quelles situations il vaut mieux s'écarter de l'avis du GPS.</li>
+</ul>
+<p>Au début de l'apprentissage, la correction vaut zéro : l'agent se comporte exactement comme un GPS, puis il
+n'apprend que des ajustements. Nous avons choisi cette forme (dite « D3QN résiduel ») parce que les agents classiques,
+qui doivent tout apprendre seuls, restaient plus lents qu'un GPS (section 5.1).</p>
+<p><b>Exemple réel.</b> À un carrefour, l'avis du GPS préfère la route 0 (−0,82 contre −1,11 pour la route 1). La
+correction apprise ajoute +1,60 à la route 1 et +0,38 à la route 0. Notes finales : 0,48 pour la route 1, −0,44 pour la
+route 0 : l'agent prend la route 1.</p>
+
+<h3>4.4 Trois versions de l'agent</h3>
 <table>
-  <tr><th>Agent</th><th class="n">Décisions</th><th class="n">dont avec un choix</th><th class="n">f change le choix de l'a priori</th><th class="n">Écart-type a priori</th><th class="n">Écart-type correction</th></tr>
-  <tr><td>D3QN résiduel actuel (appli)</td><td class="n">4 906</td><td class="n">2 786</td><td class="n">3,8 %</td><td class="n">0,234</td><td class="n">0,078</td></tr>
-  <tr><td>D3QN résiduel, λ en entrée</td><td class="n">4 733</td><td class="n">2 596</td><td class="n">0,85 %</td><td class="n">0,341</td><td class="n">0,043</td></tr>
+  <tr><th>Version</th><th>Ce qui change</th></tr>
+  <tr><td>D3QN résiduel (v1)</td><td>entraîné avec un seul profil (λ = 0,5) ; l'avis du GPS ne compte le risque que du prochain virage</td></tr>
+  <tr><td>D3QN résiduel, λ en entrée</td><td>le profil fait partie de ce que voit l'agent ; l'avis du GPS compte le risque de tous les virages jusqu'à l'arrivée</td></tr>
+  <tr><td>D3QN résiduel, ponctualité</td><td>en plus, une heure limite d'arrivée : bonus si l'on arrive à l'heure, pénalité par minute de retard</td></tr>
 </table>
-<p>Dans plus de 96 % des carrefours où il y a un choix, l'agent fait ce que ferait Dijkstra. La correction apprise
-varie trois fois (agent actuel) à huit fois (agent λ) moins que l'a priori. Exemple d'écart, agent actuel : l'a priori
-préfère la route 0 (−0,82 contre −1,11), mais f ajoute +1,60 à la route 1 et seulement +0,38 à la route 0 ; l'agent
-prend la route 1 (Q = 0,48 contre −0,44).</p>
-<p>Pour savoir ce qui pilote f, nous avons mélangé entre décisions un groupe de variables de l'état à la fois et
-compté les décisions qui changent (l'a priori, calculé à part, n'est pas touché).</p>
-<figure><img src="../../resultats/osm/xai/xai_agent_permutation.png" style="width:88%"><figcaption>Figure 8. Part des décisions de l'agent qui changent quand un groupe de variables est mélangé.</figcaption></figure>
-<p>« Valide » arrive en tête, mais c'est en partie mécanique : mélanger le masque des routes existantes fait croire
-à l'agent que d'autres routes sont ouvertes. Viennent ensuite les trois estimations du temps restant jusqu'à la
-destination (trafic actuel, prédictions ANN, vitesse libre), puis le ralentissement du virage. Le temps du tronçon
-lui-même, actuel ou prédit par l'ANN, ne change presque rien (0,1 à 0,2 %) : l'agent regarde le chemin entier plutôt
-que la prochaine route. L'agent λ est encore moins sensible (moins de 2 % pour tous les groupes, 0,4 % pour λ
-lui-même), ce qui rejoint la partie 7 : il reproduit presque toujours l'a priori corrigé.</p>
-<p>Côté utilisateur, l'application explique déjà ses recommandations sans ces méthodes : pour chaque itinéraire, elle
-affiche la durée prévue maintenant, dans 15 et dans 30 minutes, la probabilité de bouchon et les raisons du score de
-risque (virages à gauche sans feu, stops, grands axes, pluie).</p>
+<p>La version 2 corrige un défaut de la v1 : avec le profil sûr, l'agent repoussait sans cesse un virage à gauche
+coûteux au carrefour suivant, et finissait parfois par tourner en rond.</p>
 
-<h2 id="s10"><span class="num">10</span>Application : API Flask et appli Android</h2>
-<p>Le serveur Flask expose la recherche de lieux (OpenRouteService), le calcul d'itinéraires et le suivi en cours de
-trajet. Pour un trajet, il demande jusqu'à trois itinéraires à TomTom (trafic en direct ; OpenRouteService en secours),
-les rattache aux tronçons OSM par un appariement HMM / Viterbi, puis note chacun : durée prévue maintenant, dans 15 et
-dans 30 minutes (durée TomTom × évolution prévue par l'ANN sur des journées simulées du même jour de la semaine),
-probabilité de bouchon et risque. Le risque compte les virages à gauche sans feu, les stops, les kilomètres de grands
-axes, les bouchons signalés et la pluie (Open-Meteo). L'itinéraire de l'agent est ajouté et chronométré par TomTom
-sur le tracé imposé. L'itinéraire recommandé minimise durée + λ × risque selon le profil.</p>
-<p>L'application Flutter (Android) propose la recherche, la carte avec les itinéraires et leurs notes, puis un
-guidage GPS avec revérification du trafic toutes les 3 minutes. Les quotas gratuits des API sont suivis dans une base
-SQLite, et les réponses identiques sont gardées en cache 10 minutes. TomTom ne couvre pas la Tunisie pour le flux de
-trafic en direct ni pour les incidents : ces appels sont désactivés.</p>
-<figure><img src="../captures_application.jpg" style="width:80%"><figcaption>Figure 9. Application Android : liste des itinéraires, puis guidage.</figcaption></figure>
+<h2 id="s5"><span class="num">5</span>Performance des modèles</h2>
+<h3>5.1 Choix du type d'agent (grille 7 × 7)</h3>
+<div class="lire"><b>Comment lire ce tableau.</b> Temps moyen en minutes sur les mêmes trajets de test de la grille :
+plus c'est bas, mieux c'est. Le GPS recalcule le plus court chemin à chaque carrefour avec le trafic du moment ; c'est
+la référence à battre.</div>
+<table>
+  <tr><th>Modèle</th><th class="n">Temps moyen (min)</th><th class="n">Risque moyen (points)</th></tr>
+  <tr><td>DQN + ANN</td><td class="n">19,23</td><td class="n">4,07</td></tr>
+  <tr><td>D3QN + ANN</td><td class="n">19,58</td><td class="n">3,98</td></tr>
+  <tr class="fort"><td>D3QN résiduel + ANN</td><td class="n">18,72</td><td class="n">4,14</td></tr>
+  <tr class="ref"><td>GPS (référence)</td><td class="n">18,64</td><td class="n">4,34</td></tr>
+</table>
+<p>Le DQN et le D3QN classiques restent nettement plus lents que le GPS : ils doivent réapprendre seuls à trouver un
+chemin court. Le D3QN résiduel, qui part de l'avis du GPS, fait jeu égal avec lui. C'est celui que nous avons porté
+sur le réseau réel.</p>
 
-<h2 id="s11"><span class="num">11</span>Bilan et limites</h2>
-<p id="bilan">La chaîne complète fonctionne : réseau réel, simulateur calé sur TomTom (rapport 1,00, r = 0,86), ANN,
-agent D3QN résiduel, API et application mobile. Sur le temps moyen, l'agent ne bat pas un GPS qui recalcule à chaque
-carrefour (−2,5 %), et le diagnostic montre pourquoi : même l'oracle ne gagne qu'environ 1 %, et 2,5 % au mieux
-quand un incident touche le chemin. Ce travail a aussi mis au jour deux défauts, corrigés pour les nouveaux agents :
-le poids du risque changé à l'inférence sans que l'agent le voie, et un a priori qui, avec un λ élevé, faisait
-tourner le véhicule en rond.</p>
-<p>Les deux pistes testées ensuite n'ont pas donné de gain mesurable dû à l'apprentissage. Avec λ en entrée, le coût
-du profil baisse de 12 % par rapport à l'agent actuel et de 5,5 % par rapport au Dijkstra recalculé, mais l'a priori
-corrigé seul fait aussi bien. Avec l'objectif ponctualité, l'agent arrive à l'heure dans 85 % des cas (heure limite
-souple), autant que l'a priori seul et moins que le Dijkstra recalculé (95 %), qui ignore le risque. Le résultat
-utile de cette partie est donc l'a priori corrigé, un Dijkstra sur « temps + λ × risque » de toutes les manoeuvres,
-qui devrait remplacer l'agent actuel dans l'application. Pour qu'un agent RL apporte davantage, il faudrait un trafic
-moins prévisible (ou des données réelles), ou un objectif sur lequel un plus court chemin est mal adapté, par exemple
-le risque d'arriver très en retard plutôt que le temps moyen.</p>
-<p>L'analyse XAI va dans le même sens : l'ANN s'appuie surtout sur l'heure et la congestion du moment, et l'agent
-ne s'écarte de Dijkstra que dans 1 à 4 % des carrefours, en se fondant sur les estimations du temps restant.</p>
-<p>Limites principales : le trafic est simulé (calé sur 20 trajets TomTom d'un jeudi matin seulement) ; l'attente
-exacte aux feux est imprévisible pour l'agent ; l'ANN, entraîné sur le simulateur, n'a pas été confronté à des
-mesures réelles, puisque TomTom ne fournit pas de flux de trafic pour la Tunisie.</p>
+<h3 style="page-break-before: always; margin-top: 0">5.2 Les quatre modèles sur le réseau réel</h3>
+<p>Les modèles sont comparés sur les <b>400 mêmes trajets de test</b> (10 journées jamais vues). Chaque trajet reçoit
+un profil tiré au hasard et une heure limite (jusqu'à 30 % de marge sur le temps estimé au départ). Les agents sont
+moyennés sur trois entraînements.</p>
+<div class="lire"><b>Comment lire ce tableau.</b> <b>Coût</b> = temps + λ × risque, ce que l'agent cherche à
+minimiser : plus c'est bas, mieux le profil demandé est respecté. <b>Temps</b> : durée moyenne en minutes.
+<b>Risque</b> : points de risque moyens par trajet. <b>À l'heure</b> : part des trajets arrivés avant l'heure limite.
+Le GPS et l'oracle (qui connaît tout le trafic futur, impossible en réalité) servent de repères.</div>
+<table>
+  <tr><th>Modèle (trafic normal)</th><th class="n">Coût</th><th class="n">Temps (min)</th><th class="n">Risque</th><th class="n">Arrivée</th><th class="n">À l'heure</th></tr>
+  <tr><td>D3QN résiduel (v1)</td><td class="n">25,96</td><td class="n">18,66</td><td class="n">9,56</td><td class="n">99,9 %</td><td class="n">80,6 %</td></tr>
+  <tr class="fort"><td>D3QN résiduel, λ en entrée</td><td class="n">22,75</td><td class="n">18,24</td><td class="n">6,90</td><td class="n">99,9 %</td><td class="n">84,3 %</td></tr>
+  <tr><td>D3QN résiduel, ponctualité</td><td class="n">22,76</td><td class="n">18,18</td><td class="n">7,02</td><td class="n">100 %</td><td class="n">85,2 %</td></tr>
+  <tr><td>GPS (Dijkstra recalculé, ignore le risque)</td><td class="n">24,07</td><td class="n">17,47</td><td class="n">8,99</td><td class="n">100 %</td><td class="n">95,3 %</td></tr>
+  <tr class="ref"><td>Oracle (borne théorique)</td><td class="n">24,08</td><td class="n">17,30</td><td class="n">9,33</td><td class="n">100 %</td><td class="n">97,0 %</td></tr>
+</table>
+<p><b>Ce que montre le tableau.</b></p>
+<ul>
+  <li><b>Sur le temps</b>, le GPS est très difficile à battre : 17,47 min, contre 17,30 pour l'oracle qui connaît
+  pourtant tout le futur. Il n'y avait qu'une dizaine de secondes à gagner par trajet, quel que soit le modèle.</li>
+  <li><b>Sur l'objectif du profil</b> (temps et risque), les agents des versions 2 et 3 font mieux que le GPS : coût
+  22,75 contre 24,07. Ils roulent environ 45 secondes de plus mais prennent nettement moins de manœuvres risquées
+  (6,9 points contre 9,0).</li>
+  <li><b>La version 1 est la moins bonne</b> (25,96) : elle avait appris pour un seul profil et ne voyait pas celui
+  choisi par l'utilisateur.</li>
+  <li><b>La ponctualité</b> reste meilleure avec le GPS (95 % contre 85 %), car les agents acceptent un détour pour
+  éviter le risque.</li>
+</ul>
+<p>Le scénario perturbé donne le même classement : coût 25,80 pour l'agent λ, 25,87 pour l'agent ponctualité,
+27,31 pour le GPS et 29,17 pour la v1.</p>
+<p><b>Un résultat honnête.</b> Si l'on retire la correction apprise et qu'on garde seulement l'avis du GPS corrigé
+(qui compte le risque de tous les virages), on obtient un coût de 22,56, aussi bon que les agents. Le gain vient donc
+surtout de la bonne définition de l'objectif, pas de l'apprentissage : sur ce simulateur, le trafic est trop
+prévisible pour qu'un agent fasse mieux qu'un calcul de plus court chemin bien posé.</p>
+
+<h2 id="s6"><span class="num">6</span>Comprendre les modèles (IA explicable)</h2>
+<p>Pour savoir sur quoi s'appuient les modèles, nous avons mélangé une entrée à la fois et mesuré l'effet sur les
+prévisions ou les décisions : plus l'effet est fort, plus l'entrée compte.</p>
+<figure><img src="../../resultats/osm/xai/xai_ann_permutation.png" style="width:78%"><figcaption>Figure 4. Hausse de l'erreur de l'ANN quand une entrée est mélangée.</figcaption></figure>
+<p><b>L'ANN</b> s'appuie d'abord sur l'heure, puis sur le niveau de congestion actuel et la charge de la route. Une
+route très chargée a tendance à se dégager ensuite. Les évolutions récentes comptent peu : l'ANN a surtout appris le
+profil type d'une journée.</p>
+<figure><img src="../../resultats/osm/xai/xai_agent_permutation.png" style="width:78%"><figcaption>Figure 5. Part des décisions de l'agent qui changent quand un groupe d'informations est mélangé.</figcaption></figure>
+<p><b>L'agent</b> suit l'avis du GPS dans plus de 96 % des carrefours où il a le choix. Quand il s'en écarte, il se
+fonde sur les estimations du temps restant jusqu'à la destination, pas sur le temps de la seule route suivante :
+il regarde le chemin entier.</p>
+<p>Côté utilisateur, l'application explique chaque recommandation : durée prévue maintenant, dans 15 et 30 minutes,
+probabilité de bouchon et raisons du score de risque (virages à gauche sans feu, stops, grands axes, pluie).</p>
+
+<h2 id="s7"><span class="num">7</span>Application : API et appli Android</h2>
+<p>Le serveur (Flask) reçoit un départ et une destination. Il demande jusqu'à trois itinéraires à TomTom, les place
+sur notre réseau, puis note chacun : durée maintenant, dans 15 et dans 30 minutes (avec l'évolution prévue par
+l'ANN), probabilité de bouchon et risque. Il ajoute l'itinéraire de l'agent et recommande celui qui minimise
+temps + λ × risque pour le profil choisi.</p>
+<p>L'application Android permet de chercher une adresse, de comparer les itinéraires sur une carte, d'indiquer une
+heure d'arrivée souhaitée (« Arriver avant ») et de se faire guider. En route, elle revérifie le trafic toutes les
+3 minutes et propose un chemin alternatif s'il fait gagner au moins 3 minutes. Un mode démo simule le déplacement
+de la voiture.</p>
+<figure><img src="../captures_application.jpg" style="width:72%"><figcaption>Figure 6. Application Android : liste des itinéraires, puis guidage.</figcaption></figure>
+
+<h2 id="s8"><span class="num">8</span>Bilan et limites</h2>
+<p><b>Ce qui fonctionne.</b> La chaîne est complète : réseau réel, simulateur calé sur TomTom (rapport 1,00,
+r = 0,86), ANN fiable même dans les cas difficiles (R² = 0,91), agent qui respecte le profil choisi mieux qu'un GPS
+(coût 22,75 contre 24,07), API et application mobile utilisables.</p>
+<p><b>Ce que nous avons appris.</b> Sur le temps moyen, un GPS qui recalcule à chaque carrefour est presque optimal :
+même l'oracle ne gagne qu'une dizaine de secondes. L'apport principal est d'avoir posé le bon objectif
+(temps + λ × risque sur tout le trajet) ; l'apprentissage, lui, ajoute peu sur ce simulateur.</p>
+<p><b>Limites.</b> Le trafic est simulé et calé sur 20 trajets d'un jeudi matin seulement ; l'ANN n'a pas été
+confronté à des mesures réelles, faute de flux TomTom pour la Tunisie. Avec des données de trafic réelles, moins
+prévisibles, un agent RL aurait davantage de marge pour se distinguer.</p>
 
 </body>
 </html>
