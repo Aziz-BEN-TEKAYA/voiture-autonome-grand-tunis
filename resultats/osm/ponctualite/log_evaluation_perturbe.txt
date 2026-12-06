@@ -1,0 +1,34 @@
+scénario perturbe : 400 trajets, 9 modèles
+  [perturbe] 25/400 trajets (155 s)
+  [perturbe] 50/400 trajets (288 s)
+  [perturbe] 75/400 trajets (439 s)
+  [perturbe] 100/400 trajets (565 s)
+  [perturbe] 125/400 trajets (695 s)
+  [perturbe] 150/400 trajets (826 s)
+  [perturbe] 175/400 trajets (985 s)
+  [perturbe] 200/400 trajets (1130 s)
+  [perturbe] 225/400 trajets (1269 s)
+  [perturbe] 250/400 trajets (1409 s)
+  [perturbe] 275/400 trajets (1564 s)
+  [perturbe] 300/400 trajets (1710 s)
+  [perturbe] 325/400 trajets (1904 s)
+  [perturbe] 350/400 trajets (2101 s)
+  [perturbe] 375/400 trajets (2215 s)
+  [perturbe] 400/400 trajets (2389 s)
+scenario  plage                              methode  a_l_heure_%  retard_moyen_min  temps_moyen  temps_p90  risque_moyen  cout_profil  taux_arrivee_%
+perturbe serree    Dijkstra recalcul (trafic actuel)       68.250             0.415       19.878     29.691        10.052       27.309         100.000
+perturbe serree  Dijkstra recalcul (prédictions ANN)       68.250             0.423       19.871     29.763        10.048       27.310         100.000
+perturbe serree               A priori myope (f = 0)       54.000             2.735       20.935     31.859        14.260       36.615          95.250
+perturbe serree                A priori seul (f = 0)       51.000             1.000       20.682     31.192         7.538       25.657         100.000
+perturbe serree               D3QN résiduel avec ANN       53.417             1.386       21.034     31.927        10.781       29.167          99.917
+perturbe serree D3QN résiduel avec ANN (λ en entrée)       51.000             1.039       20.679     31.344         7.736       25.797          99.917
+perturbe serree D3QN résiduel avec ANN (ponctualité)       53.000             1.033       20.714     31.162         8.037       26.045         100.000
+perturbe serree                 Oracle (futur connu)       71.750             0.352       19.689     29.513        10.278       27.297         100.000
+perturbe souple    Dijkstra recalcul (trafic actuel)       93.250             0.107       19.878     29.691        10.052       27.309         100.000
+perturbe souple  Dijkstra recalcul (prédictions ANN)       93.000             0.113       19.871     29.763        10.048       27.310         100.000
+perturbe souple               A priori myope (f = 0)       79.750             2.241       20.935     31.859        14.260       36.615          95.250
+perturbe souple                A priori seul (f = 0)       85.000             0.367       20.682     31.192         7.538       25.657         100.000
+perturbe souple               D3QN résiduel avec ANN       80.500             0.796       21.034     31.927        10.781       29.167          99.917
+perturbe souple D3QN résiduel avec ANN (λ en entrée)       84.167             0.399       20.679     31.344         7.736       25.797          99.917
+perturbe souple D3QN résiduel avec ANN (ponctualité)       85.417             0.357       20.658     31.352         7.928       25.872         100.000
+perturbe souple                 Oracle (futur connu)       94.250             0.102       19.689     29.513        10.278       27.297         100.000

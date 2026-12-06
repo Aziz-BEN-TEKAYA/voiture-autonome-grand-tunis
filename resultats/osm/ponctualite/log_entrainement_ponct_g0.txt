@@ -1,0 +1,16 @@
+
+=== d3qnr_ann_ponct | graine 0 | scénario normal ===
+  ep   250  récompense moy  -10.68  arrivée 98.4%  eps 0.156
+  ep   500  récompense moy   -4.20  arrivée 100.0%  eps 0.121
+  ep   750  récompense moy    0.64  arrivée 99.2%  eps 0.094
+  ep  1000  récompense moy    6.14  arrivée 100.0%  eps 0.074
+  ep  1250  récompense moy    9.96  arrivée 99.6%  eps 0.057
+  ep  1500  récompense moy   14.00  arrivée 100.0%  eps 0.045
+  ep  1750  récompense moy   11.55  arrivée 99.6%  eps 0.035
+  ep  2000  récompense moy   18.47  arrivée 100.0%  eps 0.027
+  ep  2250  récompense moy   18.45  arrivée 100.0%  eps 0.021
+  ep  2500  récompense moy   19.29  arrivée 100.0%  eps 0.020
+  ep  2750  récompense moy   17.74  arrivée 100.0%  eps 0.020
+  ep  3000  récompense moy   19.20  arrivée 100.0%  eps 0.020
+  3000 épisodes, récompense moyenne des 20 derniers : 21.72
+  terminé en 3192 s

@@ -1,0 +1,112 @@
+ANN : 40000 exemples, MAE 0.31 s ; situations qui évoluent (4.1%) : 4.33 s
+    variable                                        nom  hausse_MAE_min  hausse_MAE_evol_min
+   cos_heure                                heure (cos)         0.00555              0.02548
+   sin_heure                                heure (sin)         0.00323              0.01669
+     ratio_t                 temps / temps libre actuel         0.00129              0.01231
+ taux_volume                          volume / capacité         0.00243              0.00698
+aval_delta_4 variation de la congestion en aval (4 min)         0.00031              0.00689
+     delta_5               variation du temps sur 5 min         0.00036              0.00240
+ sens_centre                        sens vers le centre         0.00010              0.00158
+     delta_1               variation du temps sur 1 min         0.00006              0.00139
+         axe                              axe principal         0.00008              0.00106
+    aval_max                         congestion en aval         0.00001              0.00017
+     weekend                                   week-end         0.00000              0.00000
+    variable  moyenne_abs_shap  correlation_valeur_shap
+   cos_heure           0.00268                  0.12624
+     ratio_t           0.00183                 -0.39389
+   sin_heure           0.00168                  0.15401
+ taux_volume           0.00152                  0.00105
+         axe           0.00069                  0.23630
+ sens_centre           0.00025                  0.00011
+     delta_5           0.00014                  0.41267
+    aval_max           0.00007                 -0.04910
+aval_delta_4           0.00004                  0.48029
+     delta_1           0.00003                  0.71041
+     weekend           0.00000                  0.00000
+D3QN résiduel actuel {
+ "decisions": 4906,
+ "decisions_avec_choix": 2786,
+ "part_ou_f_change_le_choix_%": 3.7688442211055273,
+ "ecart_type_partie_a_priori": 0.23398460685026498,
+ "ecart_type_partie_correction": 0.07821694726433537,
+ "importance_groupes_%": {
+  "valide": 9.404163675520461,
+  "temps restant (trafic actuel)": 4.953338119167264,
+  "temps restant (prédictions ANN)": 4.606365159128978,
+  "temps restant (vitesse libre)": 4.2593921990906916,
+  "ralentissement du virage": 3.4458004307250536,
+  "carrefour déjà visité": 2.321129456807849,
+  "risque de la manoeuvre": 1.7946877243359656,
+  "position et destination": 1.6271835367312752,
+  "heure": 1.2921751615218953,
+  "mène à la destination": 0.41876046901172526,
+  "temps actuel du tronçon": 0.1555396027757837,
+  "temps prédit ANN du tronçon": 0.10768126346015792
+ },
+ "exemple": [
+  {
+   "action": 0,
+   "a_priori_x0.1": -0.82,
+   "correction_f": 0.376,
+   "Q": -0.444,
+   "choisie": false,
+   "choix_a_priori": true
+  },
+  {
+   "action": 1,
+   "a_priori_x0.1": -1.114,
+   "correction_f": 1.595,
+   "Q": 0.482,
+   "choisie": true,
+   "choix_a_priori": false
+  }
+ ]
+}
+D3QN résiduel, λ en entrée {
+ "decisions": 4733,
+ "decisions_avec_choix": 2596,
+ "part_ou_f_change_le_choix_%": 0.847457627118644,
+ "ecart_type_partie_a_priori": 0.34090358751295824,
+ "ecart_type_partie_correction": 0.04256756547914044,
+ "importance_groupes_%": {
+  "valide": 1.9388803287108372,
+  "temps restant (trafic actuel)": 1.0143810991268618,
+  "temps restant (prédictions ANN)": 0.9630200308166409,
+  "temps restant (vitesse libre)": 0.9116589625064201,
+  "ralentissement du virage": 0.783256291730868,
+  "position et destination": 0.5136106831022086,
+  "carrefour déjà visité": 0.5007704160246533,
+  "risque de la manoeuvre": 0.48793014894709813,
+  "heure": 0.423728813559322,
+  "poids du risque λ": 0.423728813559322,
+  "mène à la destination": 0.0898818695428865,
+  "temps actuel du tronçon": 0.025680534155110426,
+  "temps prédit ANN du tronçon": 0.012840267077555213
+ },
+ "exemple": [
+  {
+   "action": 0,
+   "a_priori_x0.1": -0.936,
+   "correction_f": 1.78,
+   "Q": 0.844,
+   "choisie": false,
+   "choix_a_priori": true
+  },
+  {
+   "action": 1,
+   "a_priori_x0.1": -0.986,
+   "correction_f": 1.881,
+   "Q": 0.895,
+   "choisie": true,
+   "choix_a_priori": false
+  },
+  {
+   "action": 3,
+   "a_priori_x0.1": -1.256,
+   "correction_f": 1.444,
+   "Q": 0.188,
+   "choisie": false,
+   "choix_a_priori": false
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+  "ann": {
+    "mae_s": 0.49898029033602787,
+    "mae_evol_s": 7.052447246478748,
+    "part_evol": 0.04975
+  },
+  "agents": {
+    "D3QN résiduel actuel": {
+      "decisions": 405,
+      "decisions_avec_choix": 232,
+      "part_ou_f_change_le_choix_%": 1.7241379310344827,
+      "ecart_type_partie_a_priori": 0.20384567386547456,
+      "ecart_type_partie_correction": 0.045979846483982366,
+      "importance_groupes_%": {
+        "valide": 7.758620689655173,
+        "temps restant (prédictions ANN)": 4.310344827586207,
+        "temps restant (trafic actuel)": 3.8793103448275863,
+        "ralentissement du virage": 3.1609195402298846,
+        "temps restant (vitesse libre)": 2.873563218390805,
+        "risque de la manoeuvre": 1.8678160919540232,
+        "heure": 1.0057471264367817,
+        "carrefour déjà visité": 0.5747126436781609,
+        "position et destination": 0.28735632183908044,
+        "mène à la destination": 0.28735632183908044,
+        "temps actuel du tronçon": 0.0,
+        "temps prédit ANN du tronçon": 0.0
+      },
+      "exemple": [
+        {
+          "action": 0,
+          "a_priori_x0.1": -0.708,
+          "correction_f": 1.71,
+          "Q": 1.002,
+          "choisie": false,
+          "choix_a_priori": false
+        },
+        {
+          "action": 1,
+          "a_priori_x0.1": -0.712,
+          "correction_f": 1.66,
+          "Q": 0.948,
+          "choisie": false,
+          "choix_a_priori": false
+        },
+        {
+          "action": 2,
+          "a_priori_x0.1": -0.314,
+          "correction_f": 1.784,
+          "Q": 1.47,
+          "choisie": false,
+          "choix_a_priori": true
+        },
+        {
+          "action": 3,
+          "a_priori_x0.1": -0.317,
+          "correction_f": 1.824,
+          "Q": 1.508,
+          "choisie": true,
+          "choix_a_priori": false
+        },
+        {
+          "action": 4,
+          "a_priori_x0.1": -0.521,
+          "correction_f": 1.753,
+          "Q": 1.232,
+          "choisie": false,
+          "choix_a_priori": false
+        }
+      ]
+    },
+    "D3QN résiduel, λ en entrée": {
+      "decisions": 362,
+      "decisions_avec_choix": 209,
+      "part_ou_f_change_le_choix_%": 0.0,
+      "ecart_type_partie_a_priori": 0.3081014981053839,
+      "ecart_type_partie_correction": 0.042657658092628274,
+      "importance_groupes_%": {
+        "valide": 1.2759170653907497,
+        "carrefour déjà visité": 0.9569377990430622,
+        "temps restant (vitesse libre)": 0.6379585326953748,
+        "poids du risque λ": 0.4784688995215311,
+        "position et destination": 0.3189792663476874,
+        "temps actuel du tronçon": 0.3189792663476874,
+        "ralentissement du virage": 0.3189792663476874,
+        "temps prédit ANN du tronçon": 0.1594896331738437,
+        "temps restant (prédictions ANN)": 0.1594896331738437,
+        "risque de la manoeuvre": 0.1594896331738437,
+        "heure": 0.0,
+        "mène à la destination": 0.0,
+        "temps restant (trafic actuel)": 0.0
+      },
+      "exemple": [
+        {
+          "action": 0,
+          "a_priori_x0.1": -4.559,
+          "correction_f": 1.745,
+          "Q": -2.813,
+          "choisie": false,
+          "choix_a_priori": false
+        },
+        {
+          "action": 1,
+          "a_priori_x0.1": -4.506,
+          "correction_f": 1.711,
+          "Q": -2.794,
+          "choisie": false,
+          "choix_a_priori": false
+        },
+        {
+          "action": 2,
+          "a_priori_x0.1": -4.387,
+          "correction_f": 1.727,
+          "Q": -2.66,
+          "choisie": true,
+          "choix_a_priori": true
+        }
+      ]
+    }
+  }
+}
