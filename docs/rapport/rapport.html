@@ -47,7 +47,11 @@
   .garde .trait { width: 70px; height: 5px; background: #f9ab00; margin: 18px 0 0; border-radius: 3px; }
   .garde .infos { position: absolute; left: 14mm; right: 14mm; bottom: 18mm; font-size: 11.5pt; line-height: 2; }
   .garde .infos div { border-bottom: 1px solid var(--trait); }
-  .garde .infos span { display: inline-block; width: 120px; color: var(--gris); }
+  .garde .infos span { display: inline-block; width: 170px; color: var(--gris); }
+  .garde .infos .membres { display: flex; align-items: flex-start; }
+  .garde .infos .membres span { flex: none; }
+  .garde .infos .noms { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .garde .infos .noms div { border: 0; }
   .garde .ecole { position: absolute; left: 14mm; top: 120mm; font-size: 12pt; color: var(--gris); }
 
   /* Sommaire, seul sur sa page */
@@ -75,7 +79,7 @@
     renforcement (D3QN résiduel)</div>
   </div>
   <div class="infos">
-    <div><span>Date</span>Décembre 2026</div>
+    <div class="membres"><span>Membres du groupe</span><div class="noms"><div>Aziz Ben Tekaya</div><div>Mohamed Aziz Garwechi</div><div>Hiba Ben Youssef</div><div>Molka Jmal</div><div>Jihen Sliti</div><div>Fatma Boussaada</div></div></div>
   </div>
 </div>
 
