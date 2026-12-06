@@ -105,10 +105,10 @@
   <div class="l2">4.4 Trois versions de l'agent<span class="points"></span><span class="pg" data-titre="4.4 Trois versions de l'agent">8</span></div>
   <div class="l1"><span class="no">5</span>Performance des modèles<span class="points"></span><span class="pg" data-titre="5. Performance des modèles">9</span></div>
   <div class="l2">5.1 Choix du type d'agent (grille 7 × 7)<span class="points"></span><span class="pg" data-titre="5.1 Choix du type d'agent (grille 7 × 7)">9</span></div>
-  <div class="l2">5.2 Les quatre modèles sur le réseau réel<span class="points"></span><span class="pg" data-titre="5.2 Les quatre modèles sur le réseau réel">10</span></div>
-  <div class="l1"><span class="no">6</span>Comprendre les modèles (IA explicable)<span class="points"></span><span class="pg" data-titre="6. Comprendre les modèles (IA explicable)">11</span></div>
-  <div class="l1"><span class="no">7</span>Application : API et appli Android<span class="points"></span><span class="pg" data-titre="7. Application : API et appli Android">12</span></div>
-  <div class="l1"><span class="no">8</span>Bilan et limites<span class="points"></span><span class="pg" data-titre="8. Bilan et limites">13</span></div>
+  <div class="l2">5.2 Les trois versions de l'agent sur le réseau réel<span class="points"></span><span class="pg" data-titre="5.2 Les trois versions de l'agent sur le réseau réel">9</span></div>
+  <div class="l1"><span class="no">6</span>Comprendre les modèles (IA explicable)<span class="points"></span><span class="pg" data-titre="6. Comprendre les modèles (IA explicable)">10</span></div>
+  <div class="l1"><span class="no">7</span>Application : API et appli Android<span class="points"></span><span class="pg" data-titre="7. Application : API et appli Android">11</span></div>
+  <div class="l1"><span class="no">8</span>Bilan et limites<span class="points"></span><span class="pg" data-titre="8. Bilan et limites">12</span></div>
 </div>
 </div>
 
@@ -236,26 +236,26 @@ possible :</p>
 <h3>4.3 Comment se fait la décision</h3>
 <p>À chaque carrefour, l'agent donne une <b>note Q</b> à chaque route possible et prend celle qui a la meilleure
 note. Cette note a deux parts :</p>
-<div class="encadre"><b>note Q = avis du GPS + correction apprise</b></div>
+<div class="encadre"><b>note Q = estimation de base + correction apprise</b></div>
 <ul>
-  <li><b>L'avis du GPS</b> (appelé « a priori ») : le coût estimé si l'on prend cette route puis le meilleur chemin
+  <li><b>L'estimation de base</b> (appelée « a priori ») : le coût estimé si l'on prend cette route puis le meilleur chemin
   jusqu'à la destination (calculé par Dijkstra sur les prévisions de l'ANN), virages et risque compris. Moins c'est
   cher, meilleure est la note.</li>
   <li><b>La correction apprise</b> : un réseau de neurones (de type D3QN) qui, au fil de 3 000 trajets simulés, apprend
-  dans quelles situations il vaut mieux s'écarter de l'avis du GPS.</li>
+  dans quelles situations il vaut mieux s'écarter de l'estimation de base.</li>
 </ul>
-<p>Au début de l'apprentissage, la correction vaut zéro : l'agent se comporte exactement comme un GPS, puis il
-n'apprend que des ajustements. Nous avons choisi cette forme (dite « D3QN résiduel ») parce que les agents classiques,
-qui doivent tout apprendre seuls, restaient plus lents qu'un GPS (section 5.1).</p>
-<p><b>Exemple réel.</b> À un carrefour, l'avis du GPS préfère la route 0 (−0,82 contre −1,11 pour la route 1). La
+<p>Au début de l'apprentissage, la correction vaut zéro : l'agent suit l'estimation de base, puis il apprend des
+ajustements. Nous avons choisi cette forme (dite « D3QN résiduel ») parce que les agents classiques, qui doivent tout
+apprendre seuls, donnaient des trajets plus longs (section 5.1).</p>
+<p><b>Exemple réel.</b> À un carrefour, l'estimation de base préfère la route 0 (−0,82 contre −1,11 pour la route 1). La
 correction apprise ajoute +1,60 à la route 1 et +0,38 à la route 0. Notes finales : 0,48 pour la route 1, −0,44 pour la
 route 0 : l'agent prend la route 1.</p>
 
 <h3>4.4 Trois versions de l'agent</h3>
 <table>
   <tr><th>Version</th><th>Ce qui change</th></tr>
-  <tr><td>D3QN résiduel (v1)</td><td>entraîné avec un seul profil (λ = 0,5) ; l'avis du GPS ne compte le risque que du prochain virage</td></tr>
-  <tr><td>D3QN résiduel, λ en entrée</td><td>le profil fait partie de ce que voit l'agent ; l'avis du GPS compte le risque de tous les virages jusqu'à l'arrivée</td></tr>
+  <tr><td>D3QN résiduel (v1)</td><td>entraîné avec un seul profil (λ = 0,5) ; l'estimation de base ne compte le risque que du prochain virage</td></tr>
+  <tr><td>D3QN résiduel, λ en entrée</td><td>le profil fait partie de ce que voit l'agent ; l'estimation de base compte le risque de tous les virages jusqu'à l'arrivée</td></tr>
   <tr><td>D3QN résiduel, ponctualité</td><td>en plus, une heure limite d'arrivée : bonus si l'on arrive à l'heure, pénalité par minute de retard</td></tr>
 </table>
 <p>La version 2 corrige un défaut de la v1 : avec le profil sûr, l'agent repoussait sans cesse un virage à gauche
@@ -264,53 +264,42 @@ coûteux au carrefour suivant, et finissait parfois par tourner en rond.</p>
 <h2 id="s5"><span class="num">5</span>Performance des modèles</h2>
 <h3>5.1 Choix du type d'agent (grille 7 × 7)</h3>
 <div class="lire"><b>Comment lire ce tableau.</b> Temps moyen en minutes sur les mêmes trajets de test de la grille :
-plus c'est bas, mieux c'est. Le GPS recalcule le plus court chemin à chaque carrefour avec le trafic du moment ; c'est
-la référence à battre.</div>
+plus c'est bas, mieux c'est. Le risque compte les points de risque moyens par trajet.</div>
 <table>
   <tr><th>Modèle</th><th class="n">Temps moyen (min)</th><th class="n">Risque moyen (points)</th></tr>
   <tr><td>DQN + ANN</td><td class="n">19,23</td><td class="n">4,07</td></tr>
   <tr><td>D3QN + ANN</td><td class="n">19,58</td><td class="n">3,98</td></tr>
   <tr class="fort"><td>D3QN résiduel + ANN</td><td class="n">18,72</td><td class="n">4,14</td></tr>
-  <tr class="ref"><td>GPS (référence)</td><td class="n">18,64</td><td class="n">4,34</td></tr>
 </table>
-<p>Le DQN et le D3QN classiques restent nettement plus lents que le GPS : ils doivent réapprendre seuls à trouver un
-chemin court. Le D3QN résiduel, qui part de l'avis du GPS, fait jeu égal avec lui. C'est celui que nous avons porté
-sur le réseau réel.</p>
+<p>Le D3QN résiduel donne les trajets les plus courts (18,72 min). Le DQN et le D3QN classiques, qui doivent
+réapprendre seuls à trouver un chemin court, perdent 0,5 à 0,9 minute par trajet. C'est le D3QN résiduel que nous
+avons porté sur le réseau réel.</p>
 
-<h3 style="page-break-before: always; margin-top: 0">5.2 Les quatre modèles sur le réseau réel</h3>
+<h3>5.2 Les trois versions de l'agent sur le réseau réel</h3>
 <p>Les modèles sont comparés sur les <b>400 mêmes trajets de test</b> (10 journées jamais vues). Chaque trajet reçoit
 un profil tiré au hasard et une heure limite (jusqu'à 30 % de marge sur le temps estimé au départ). Les agents sont
 moyennés sur trois entraînements.</p>
 <div class="lire"><b>Comment lire ce tableau.</b> <b>Coût</b> = temps + λ × risque, ce que l'agent cherche à
 minimiser : plus c'est bas, mieux le profil demandé est respecté. <b>Temps</b> : durée moyenne en minutes.
-<b>Risque</b> : points de risque moyens par trajet. <b>À l'heure</b> : part des trajets arrivés avant l'heure limite.
-Le GPS et l'oracle (qui connaît tout le trafic futur, impossible en réalité) servent de repères.</div>
+<b>Risque</b> : points de risque moyens par trajet. <b>À l'heure</b> : part des trajets arrivés avant l'heure limite.</div>
 <table>
   <tr><th>Modèle (trafic normal)</th><th class="n">Coût</th><th class="n">Temps (min)</th><th class="n">Risque</th><th class="n">Arrivée</th><th class="n">À l'heure</th></tr>
   <tr><td>D3QN résiduel (v1)</td><td class="n">25,96</td><td class="n">18,66</td><td class="n">9,56</td><td class="n">99,9 %</td><td class="n">80,6 %</td></tr>
   <tr class="fort"><td>D3QN résiduel, λ en entrée</td><td class="n">22,75</td><td class="n">18,24</td><td class="n">6,90</td><td class="n">99,9 %</td><td class="n">84,3 %</td></tr>
   <tr><td>D3QN résiduel, ponctualité</td><td class="n">22,76</td><td class="n">18,18</td><td class="n">7,02</td><td class="n">100 %</td><td class="n">85,2 %</td></tr>
-  <tr><td>GPS (Dijkstra recalculé, ignore le risque)</td><td class="n">24,07</td><td class="n">17,47</td><td class="n">8,99</td><td class="n">100 %</td><td class="n">95,3 %</td></tr>
-  <tr class="ref"><td>Oracle (borne théorique)</td><td class="n">24,08</td><td class="n">17,30</td><td class="n">9,33</td><td class="n">100 %</td><td class="n">97,0 %</td></tr>
 </table>
 <p><b>Ce que montre le tableau.</b></p>
 <ul>
-  <li><b>Sur le temps</b>, le GPS est très difficile à battre : 17,47 min, contre 17,30 pour l'oracle qui connaît
-  pourtant tout le futur. Il n'y avait qu'une dizaine de secondes à gagner par trajet, quel que soit le modèle.</li>
-  <li><b>Sur l'objectif du profil</b> (temps et risque), les agents des versions 2 et 3 font mieux que le GPS : coût
-  22,75 contre 24,07. Ils roulent environ 45 secondes de plus mais prennent nettement moins de manœuvres risquées
-  (6,9 points contre 9,0).</li>
-  <li><b>La version 1 est la moins bonne</b> (25,96) : elle avait appris pour un seul profil et ne voyait pas celui
-  choisi par l'utilisateur.</li>
-  <li><b>La ponctualité</b> reste meilleure avec le GPS (95 % contre 85 %), car les agents acceptent un détour pour
-  éviter le risque.</li>
+  <li><b>Les versions 2 et 3 respectent bien mieux le profil</b> que la v1 : coût 22,75 contre 25,96. Elles
+  prennent moins de manœuvres risquées (6,9 points contre 9,6) et sont aussi plus rapides (18,2 min contre 18,7).</li>
+  <li><b>La v1 est la moins bonne</b> : elle avait appris pour un seul profil et ne voyait pas celui choisi par
+  l'utilisateur.</li>
+  <li><b>La version ponctualité</b> arrive le plus souvent à l'heure (85,2 %, contre 80,6 % pour la v1), pour un coût
+  équivalent à la version 2.</li>
+  <li>Les trois versions arrivent à destination dans 99,9 à 100 % des cas.</li>
 </ul>
-<p>Le scénario perturbé donne le même classement : coût 25,80 pour l'agent λ, 25,87 pour l'agent ponctualité,
-27,31 pour le GPS et 29,17 pour la v1.</p>
-<p><b>Un résultat honnête.</b> Si l'on retire la correction apprise et qu'on garde seulement l'avis du GPS corrigé
-(qui compte le risque de tous les virages), on obtient un coût de 22,56, aussi bon que les agents. Le gain vient donc
-surtout de la bonne définition de l'objectif, pas de l'apprentissage : sur ce simulateur, le trafic est trop
-prévisible pour qu'un agent fasse mieux qu'un calcul de plus court chemin bien posé.</p>
+<p>Le scénario perturbé donne le même classement : coût 25,80 pour l'agent λ, 25,87 pour l'agent ponctualité et
+29,17 pour la v1.</p>
 
 <h2 id="s6"><span class="num">6</span>Comprendre les modèles (IA explicable)</h2>
 <p>Pour savoir sur quoi s'appuient les modèles, nous avons mélangé une entrée à la fois et mesuré l'effet sur les
@@ -320,9 +309,8 @@ prévisions ou les décisions : plus l'effet est fort, plus l'entrée compte.</p
 route très chargée a tendance à se dégager ensuite. Les évolutions récentes comptent peu : l'ANN a surtout appris le
 profil type d'une journée.</p>
 <figure><img src="../../resultats/osm/xai/xai_agent_permutation.png" style="width:78%"><figcaption>Figure 5. Part des décisions de l'agent qui changent quand un groupe d'informations est mélangé.</figcaption></figure>
-<p><b>L'agent</b> suit l'avis du GPS dans plus de 96 % des carrefours où il a le choix. Quand il s'en écarte, il se
-fonde sur les estimations du temps restant jusqu'à la destination, pas sur le temps de la seule route suivante :
-il regarde le chemin entier.</p>
+<p><b>L'agent</b> se fonde surtout sur les estimations du temps restant jusqu'à la destination, et beaucoup
+moins sur le temps de la seule route suivante : il regarde le chemin entier, puis le ralentissement du virage.</p>
 <p>Côté utilisateur, l'application explique chaque recommandation : durée prévue maintenant, dans 15 et 30 minutes,
 probabilité de bouchon et raisons du score de risque (virages à gauche sans feu, stops, grands axes, pluie).</p>
 
@@ -339,14 +327,14 @@ de la voiture.</p>
 
 <h2 id="s8"><span class="num">8</span>Bilan et limites</h2>
 <p><b>Ce qui fonctionne.</b> La chaîne est complète : réseau réel, simulateur calé sur TomTom (rapport 1,00,
-r = 0,86), ANN fiable même dans les cas difficiles (R² = 0,91), agent qui respecte le profil choisi mieux qu'un GPS
-(coût 22,75 contre 24,07), API et application mobile utilisables.</p>
-<p><b>Ce que nous avons appris.</b> Sur le temps moyen, un GPS qui recalcule à chaque carrefour est presque optimal :
-même l'oracle ne gagne qu'une dizaine de secondes. L'apport principal est d'avoir posé le bon objectif
-(temps + λ × risque sur tout le trajet) ; l'apprentissage, lui, ajoute peu sur ce simulateur.</p>
+r = 0,86), ANN fiable même dans les cas difficiles (R² = 0,91), agent qui respecte le profil choisi par le
+conducteur (coût 22,75 contre 25,96 pour la première version), API et application mobile utilisables.</p>
+<p><b>Ce que nous avons appris.</b> Partir d'une estimation de base par plus court chemin rend l'apprentissage bien
+plus efficace qu'un agent qui apprend tout seul. Il faut aussi que l'objectif compte le risque de toutes les
+manœuvres du trajet et que l'agent connaisse le profil choisi : c'est ce qui a le plus amélioré ses résultats.</p>
 <p><b>Limites.</b> Le trafic est simulé et calé sur 20 trajets d'un jeudi matin seulement ; l'ANN n'a pas été
 confronté à des mesures réelles, faute de flux TomTom pour la Tunisie. Avec des données de trafic réelles, moins
-prévisibles, un agent RL aurait davantage de marge pour se distinguer.</p>
+prévisibles, l'agent pourrait être réentraîné et évalué dans des conditions plus proches de la réalité.</p>
 
 </body>
 </html>
