@@ -98,17 +98,18 @@
   <div class="l1"><span class="no">3</span>Prévoir le trafic : le réseau de neurones (ANN)<span class="points"></span><span class="pg" data-titre="3. Prévoir le trafic : le réseau de neurones (ANN)">5</span></div>
   <div class="l2">3.1 Ce que fait l'ANN<span class="points"></span><span class="pg" data-titre="3.1 Ce que fait l'ANN">5</span></div>
   <div class="l2">3.2 Évaluation<span class="points"></span><span class="pg" data-titre="3.2 Évaluation">6</span></div>
-  <div class="l1"><span class="no">4</span>L'agent RL : sa priorité et sa décision<span class="points"></span><span class="pg" data-titre="4. L'agent RL : sa priorité et sa décision">7</span></div>
+  <div class="l2">3.3 Sur quoi s'appuie l'ANN ?<span class="points"></span><span class="pg" data-titre="3.3 Sur quoi s'appuie l'ANN ?">7</span></div>
+  <div class="l1"><span class="no">4</span>L'agent RL : priorité, algorithmes et décision<span class="points"></span><span class="pg" data-titre="4. L'agent RL : priorité, algorithmes et décision">7</span></div>
   <div class="l2">4.1 La priorité de l'agent<span class="points"></span><span class="pg" data-titre="4.1 La priorité de l'agent">7</span></div>
-  <div class="l2">4.2 Ce que l'agent voit et ce qu'il peut faire<span class="points"></span><span class="pg" data-titre="4.2 Ce que l'agent voit et ce qu'il peut faire">7</span></div>
-  <div class="l2">4.3 Comment se fait la décision<span class="points"></span><span class="pg" data-titre="4.3 Comment se fait la décision">8</span></div>
-  <div class="l2">4.4 Trois versions de l'agent<span class="points"></span><span class="pg" data-titre="4.4 Trois versions de l'agent">8</span></div>
-  <div class="l1"><span class="no">5</span>Performance des modèles<span class="points"></span><span class="pg" data-titre="5. Performance des modèles">9</span></div>
-  <div class="l2">5.1 Choix du type d'agent (grille 7 × 7)<span class="points"></span><span class="pg" data-titre="5.1 Choix du type d'agent (grille 7 × 7)">9</span></div>
-  <div class="l2">5.2 Les trois versions de l'agent sur le réseau réel<span class="points"></span><span class="pg" data-titre="5.2 Les trois versions de l'agent sur le réseau réel">9</span></div>
-  <div class="l1"><span class="no">6</span>Comprendre les modèles (IA explicable)<span class="points"></span><span class="pg" data-titre="6. Comprendre les modèles (IA explicable)">10</span></div>
-  <div class="l1"><span class="no">7</span>Application : API et appli Android<span class="points"></span><span class="pg" data-titre="7. Application : API et appli Android">11</span></div>
-  <div class="l1"><span class="no">8</span>Bilan et limites<span class="points"></span><span class="pg" data-titre="8. Bilan et limites">12</span></div>
+  <div class="l2">4.2 Ce que l'agent voit et ce qu'il peut faire<span class="points"></span><span class="pg" data-titre="4.2 Ce que l'agent voit et ce qu'il peut faire">8</span></div>
+  <div class="l2">4.3 Les algorithmes d'apprentissage par renforcement utilisés<span class="points"></span><span class="pg" data-titre="4.3 Les algorithmes d'apprentissage par renforcement utilisés">8</span></div>
+  <div class="l2">4.4 Comment notre agent décide<span class="points"></span><span class="pg" data-titre="4.4 Comment notre agent décide">9</span></div>
+  <div class="l2">4.5 Trois versions de l'agent<span class="points"></span><span class="pg" data-titre="4.5 Trois versions de l'agent">10</span></div>
+  <div class="l1"><span class="no">5</span>Performance des modèles<span class="points"></span><span class="pg" data-titre="5. Performance des modèles">11</span></div>
+  <div class="l2">5.1 Comparaison des quatre algorithmes (grille 7 × 7)<span class="points"></span><span class="pg" data-titre="5.1 Comparaison des quatre algorithmes (grille 7 × 7)">11</span></div>
+  <div class="l2">5.2 Les trois versions de l'agent sur le réseau réel<span class="points"></span><span class="pg" data-titre="5.2 Les trois versions de l'agent sur le réseau réel">11</span></div>
+  <div class="l1"><span class="no">6</span>Application : API et appli Android<span class="points"></span><span class="pg" data-titre="6. Application : API et appli Android">12</span></div>
+  <div class="l1"><span class="no">7</span>Bilan et limites<span class="points"></span><span class="pg" data-titre="7. Bilan et limites">13</span></div>
 </div>
 </div>
 
@@ -203,7 +204,14 @@ est la seconde : dans les cas difficiles, l'ANN explique 91 % des variations, av
 4 secondes par tronçon, mais il peut parfois se tromper d'une trentaine de secondes.</p>
 <figure><img src="ann_evaluation_sans_naif.png" style="width:72%"><figcaption>Figure 3. Évaluation de l'ANN sur les journées de test.</figcaption></figure>
 
-<h2 id="s4"><span class="num">4</span>L'agent RL : sa priorité et sa décision</h2>
+<h3>3.3 Sur quoi s'appuie l'ANN ?</h3>
+<p>Nous avons mélangé une entrée à la fois entre les exemples et mesuré la hausse de l'erreur : plus elle augmente, plus l'entrée compte (figure 4).</p>
+<figure><img src="../../resultats/osm/xai/xai_ann_permutation.png" style="width:78%"><figcaption>Figure 4. Hausse de l'erreur de l'ANN quand une entrée est mélangée.</figcaption></figure>
+<p>L'ANN s'appuie d'abord sur l'heure, puis sur le niveau de congestion actuel et la charge de la route. Une
+route très chargée a tendance à se dégager ensuite. Les évolutions récentes comptent peu : l'ANN a surtout appris le
+profil type d'une journée.</p>
+
+<h2 id="s4"><span class="num">4</span>L'agent RL : priorité, algorithmes et décision</h2>
 <h3>4.1 La priorité de l'agent</h3>
 <p>L'agent cherche à <b>arriver vite en évitant les manœuvres dangereuses</b>. Concrètement, il minimise le coût
 d'un trajet :</p>
@@ -224,8 +232,8 @@ l'agent accepte un petit détour pour l'éviter. Avec le profil rapide, il ne co
 <h3>4.2 Ce que l'agent voit et ce qu'il peut faire</h3>
 <p><b>Actions.</b> À chaque carrefour, l'agent choisit l'une des routes sortantes (6 au plus). Les routes qui
 n'existent pas et le demi-tour sont interdits, sauf dans une impasse.</p>
-<p><b>Observation.</b> Avant de choisir, il voit sa position, la destination et l'heure, et pour chaque route
-possible :</p>
+<p><b>Observation.</b> Avant de choisir, il voit sa position, la destination, l'heure et le profil choisi, et pour
+chaque route possible :</p>
 <ul>
   <li>le temps de cette route maintenant et dans 5 minutes (prévision de l'ANN) ;</li>
   <li>le temps restant jusqu'à la destination si l'on prend cette route ;</li>
@@ -233,25 +241,50 @@ possible :</p>
   <li>si elle mène directement à la destination ou ramène sur un carrefour déjà visité.</li>
 </ul>
 
-<h3>4.3 Comment se fait la décision</h3>
-<p>À chaque carrefour, l'agent donne une <b>note Q</b> à chaque route possible et prend celle qui a la meilleure
-note. Cette note a deux parts :</p>
+<h3>4.3 Les algorithmes d'apprentissage par renforcement utilisés</h3>
+<p>Tous nos algorithmes reposent sur la même idée, le <b>Q-learning</b>. Pour chaque situation et chaque route
+possible, l'agent estime une <b>note Q</b> : la somme des récompenses qu'il peut encore espérer s'il prend cette route
+puis continue au mieux. Il prend la route de meilleure note. Au début, les notes sont fausses ; à chaque trajet
+simulé, l'agent compare ce qu'il avait prévu avec ce qui s'est passé (temps perdu, risque, arrivée) et corrige ses
+notes. Pour découvrir de nouvelles routes, il en choisit parfois une au hasard, de moins en moins souvent au fil de
+l'apprentissage.</p>
+<p>Nous avons essayé quatre algorithmes, du plus simple au plus élaboré. Chacun corrige une faiblesse du précédent :</p>
+<table>
+  <tr><th>Algorithme</th><th>Comment il calcule la note Q</th><th>Ce qu'il apporte</th><th>Sa limite</th></tr>
+  <tr><td><b>Q-learning tabulaire</b></td><td>un tableau : une case par (carrefour, destination, tranche horaire) et par route</td><td>simple, facile à comprendre</td><td>ne voit pas le trafic ; ne généralise pas : chaque case doit être visitée souvent</td></tr>
+  <tr><td><b>DQN</b></td><td>un réseau de neurones qui reçoit l'observation complète (trafic, prévisions ANN…) et donne une note par route</td><td>tient compte du trafic ; une situation nouvelle ressemble à des situations déjà vues</td><td>a tendance à surestimer les notes ; apprentissage instable</td></tr>
+  <tr><td><b>D3QN</b> (Double + Dueling DQN)</td><td>même réseau, avec deux améliorations : <i>Double</i> (un réseau choisit la meilleure route suivante, un autre l'évalue) et <i>Dueling</i> (le réseau estime à part la valeur de la situation et l'avantage de chaque route)</td><td>notes moins surestimées, apprentissage plus stable</td><td>doit encore apprendre seul à trouver un chemin court vers la destination</td></tr>
+  <tr class="fort"><td><b>D3QN résiduel</b> (notre agent)</td><td>note Q = estimation de base calculée par plus court chemin + correction apprise par un D3QN</td><td>part d'un comportement déjà correct et n'apprend que des ajustements</td><td>dépend de la qualité de l'estimation de base</td></tr>
+</table>
+<p>Deux mécanismes sont communs aux trois versions à réseau de neurones : une <b>mémoire de rejeu</b>, qui garde les
+50 000 dernières expériences et en tire des lots au hasard pour apprendre, et un <b>réseau cible</b>, copie du réseau
+mise à jour moins souvent, qui sert de référence stable pendant l'apprentissage.</p>
+
+<h3>4.4 Comment notre agent décide</h3>
+<p>À chaque carrefour, l'agent donne une note Q à chaque route possible et prend celle qui a la meilleure note :</p>
 <div class="encadre"><b>note Q = estimation de base + correction apprise</b></div>
 <ul>
-  <li><b>L'estimation de base</b> (appelée « a priori ») : le coût estimé si l'on prend cette route puis le meilleur chemin
-  jusqu'à la destination (calculé par Dijkstra sur les prévisions de l'ANN), virages et risque compris. Moins c'est
-  cher, meilleure est la note.</li>
-  <li><b>La correction apprise</b> : un réseau de neurones (de type D3QN) qui, au fil de 3 000 trajets simulés, apprend
-  dans quelles situations il vaut mieux s'écarter de l'estimation de base.</li>
+  <li><b>L'estimation de base</b> (appelée « a priori ») : le coût estimé si l'on prend cette route puis le meilleur
+  chemin jusqu'à la destination (calculé par Dijkstra sur les prévisions de l'ANN), virages et risque compris. Moins
+  c'est cher, meilleure est la note.</li>
+  <li><b>La correction apprise</b> : le réseau D3QN qui, au fil de 3 000 trajets simulés, apprend dans quelles
+  situations il vaut mieux préférer une autre route.</li>
 </ul>
 <p>Au début de l'apprentissage, la correction vaut zéro : l'agent suit l'estimation de base, puis il apprend des
-ajustements. Nous avons choisi cette forme (dite « D3QN résiduel ») parce que les agents classiques, qui doivent tout
-apprendre seuls, donnaient des trajets plus longs (section 5.1).</p>
-<p><b>Exemple réel.</b> À un carrefour, l'estimation de base préfère la route 0 (−0,82 contre −1,11 pour la route 1). La
-correction apprise ajoute +1,60 à la route 1 et +0,38 à la route 0. Notes finales : 0,48 pour la route 1, −0,44 pour la
-route 0 : l'agent prend la route 1.</p>
+ajustements.</p>
+<p><b>Exemple réel.</b> À un carrefour, l'estimation de base préfère la route 0 (−0,82 contre −1,11 pour la route 1).
+La correction apprise ajoute +1,60 à la route 1 et +0,38 à la route 0. Notes finales : 0,48 pour la route 1, −0,44
+pour la route 0 : l'agent prend la route 1.</p>
+<p><b>Sur quoi s'appuie la décision ?</b> Pour le savoir, nous avons rejoué 150 trajets de test en mélangeant, entre
+les décisions, un groupe d'informations à la fois, et compté les décisions qui changent (figure 5). Plus une
+information change de décisions, plus l'agent s'en sert.</p>
+<figure><img src="../../resultats/osm/xai/xai_agent_permutation.png" style="width:78%"><figcaption>Figure 5. Part des décisions de l'agent qui changent quand un groupe d'informations est mélangé.</figcaption></figure>
+<p>Après la liste des routes ouvertes, ce qui compte le plus est le <b>temps restant jusqu'à la destination</b> par
+chaque route (avec le trafic actuel, avec les prévisions de l'ANN et à vitesse libre), puis le <b>ralentissement du
+virage</b>. Le temps de la seule route suivante compte très peu : l'agent juge une route sur le trajet entier qu'elle
+ouvre, pas sur le prochain tronçon.</p>
 
-<h3>4.4 Trois versions de l'agent</h3>
+<h3>4.5 Trois versions de l'agent</h3>
 <table>
   <tr><th>Version</th><th>Ce qui change</th></tr>
   <tr><td>D3QN résiduel (v1)</td><td>entraîné avec un seul profil (λ = 0,5) ; l'estimation de base ne compte le risque que du prochain virage</td></tr>
@@ -262,23 +295,36 @@ route 0 : l'agent prend la route 1.</p>
 coûteux au carrefour suivant, et finissait parfois par tourner en rond.</p>
 
 <h2 id="s5"><span class="num">5</span>Performance des modèles</h2>
-<h3>5.1 Choix du type d'agent (grille 7 × 7)</h3>
-<div class="lire"><b>Comment lire ce tableau.</b> Temps moyen en minutes sur les mêmes trajets de test de la grille :
-plus c'est bas, mieux c'est. Le risque compte les points de risque moyens par trajet.</div>
+<h3>5.1 Comparaison des quatre algorithmes (grille 7 × 7)</h3>
+<p>Les quatre algorithmes ont été entraînés sur la grille de 49 carrefours et testés sur les mêmes trajets ; les
+résultats sont la moyenne de trois entraînements.</p>
+<div class="lire"><b>Comment lire ce tableau.</b> Temps moyen d'un trajet en minutes (plus c'est bas, mieux c'est),
+avec et sans les prévisions de l'ANN dans l'observation. « Tronçons » est le nombre moyen de routes empruntées :
+un nombre élevé signifie que l'agent fait des détours.</div>
 <table>
-  <tr><th>Modèle</th><th class="n">Temps moyen (min)</th><th class="n">Risque moyen (points)</th></tr>
-  <tr><td>DQN + ANN</td><td class="n">19,23</td><td class="n">4,07</td></tr>
-  <tr><td>D3QN + ANN</td><td class="n">19,58</td><td class="n">3,98</td></tr>
-  <tr class="fort"><td>D3QN résiduel + ANN</td><td class="n">18,72</td><td class="n">4,14</td></tr>
+  <tr><th>Algorithme</th><th class="n">Temps sans ANN (min)</th><th class="n">Temps avec ANN (min)</th><th class="n">Tronçons</th></tr>
+  <tr><td>Q-learning tabulaire</td><td class="n">47,80</td><td class="n">—</td><td class="n">16,4</td></tr>
+  <tr><td>DQN</td><td class="n">20,11</td><td class="n">20,14</td><td class="n">7,4</td></tr>
+  <tr><td>D3QN</td><td class="n">—</td><td class="n">20,14</td><td class="n">7,4</td></tr>
+  <tr class="fort"><td>D3QN résiduel</td><td class="n">19,78</td><td class="n">19,68</td><td class="n">7,4</td></tr>
 </table>
-<p>Le D3QN résiduel donne les trajets les plus courts (18,72 min). Le DQN et le D3QN classiques, qui doivent
-réapprendre seuls à trouver un chemin court, perdent 0,5 à 0,9 minute par trajet. C'est le D3QN résiduel que nous
-avons porté sur le réseau réel.</p>
+<p><b>Ce que montre le tableau.</b></p>
+<ul>
+  <li><b>Le Q-learning tabulaire</b> échoue : sans voir le trafic et avec trop de cases à remplir, il erre (16 routes
+  par trajet au lieu de 7) et met plus du double du temps.</li>
+  <li><b>Passer à un réseau de neurones (DQN)</b> divise le temps par plus de deux : l'agent voit le trafic et
+  généralise d'une situation à l'autre.</li>
+  <li><b>Le D3QN</b> fait jeu égal avec le DQN sur ce réseau : ses améliorations rendent l'apprentissage plus stable
+  mais ne raccourcissent pas les trajets.</li>
+  <li><b>Le D3QN résiduel</b> donne les trajets les plus courts (19,68 min) ; c'est aussi le seul qui tire parti
+  des prévisions de l'ANN (19,78 → 19,68). C'est lui que nous avons porté sur le réseau réel.</li>
+</ul>
 
 <h3>5.2 Les trois versions de l'agent sur le réseau réel</h3>
 <p>Les modèles sont comparés sur les <b>400 mêmes trajets de test</b> (10 journées jamais vues). Chaque trajet reçoit
 un profil tiré au hasard et une heure limite (jusqu'à 30 % de marge sur le temps estimé au départ). Les agents sont
 moyennés sur trois entraînements.</p>
+<div style="page-break-inside: avoid">
 <div class="lire"><b>Comment lire ce tableau.</b> <b>Coût</b> = temps + λ × risque, ce que l'agent cherche à
 minimiser : plus c'est bas, mieux le profil demandé est respecté. <b>Temps</b> : durée moyenne en minutes.
 <b>Risque</b> : points de risque moyens par trajet. <b>À l'heure</b> : part des trajets arrivés avant l'heure limite.</div>
@@ -288,6 +334,7 @@ minimiser : plus c'est bas, mieux le profil demandé est respecté. <b>Temps</b>
   <tr class="fort"><td>D3QN résiduel, λ en entrée</td><td class="n">22,75</td><td class="n">18,24</td><td class="n">6,90</td><td class="n">99,9 %</td><td class="n">84,3 %</td></tr>
   <tr><td>D3QN résiduel, ponctualité</td><td class="n">22,76</td><td class="n">18,18</td><td class="n">7,02</td><td class="n">100 %</td><td class="n">85,2 %</td></tr>
 </table>
+</div>
 <p><b>Ce que montre le tableau.</b></p>
 <ul>
   <li><b>Les versions 2 et 3 respectent bien mieux le profil</b> que la v1 : coût 22,75 contre 25,96. Elles
@@ -301,20 +348,7 @@ minimiser : plus c'est bas, mieux le profil demandé est respecté. <b>Temps</b>
 <p>Le scénario perturbé donne le même classement : coût 25,80 pour l'agent λ, 25,87 pour l'agent ponctualité et
 29,17 pour la v1.</p>
 
-<h2 id="s6"><span class="num">6</span>Comprendre les modèles (IA explicable)</h2>
-<p>Pour savoir sur quoi s'appuient les modèles, nous avons mélangé une entrée à la fois et mesuré l'effet sur les
-prévisions ou les décisions : plus l'effet est fort, plus l'entrée compte.</p>
-<figure><img src="../../resultats/osm/xai/xai_ann_permutation.png" style="width:78%"><figcaption>Figure 4. Hausse de l'erreur de l'ANN quand une entrée est mélangée.</figcaption></figure>
-<p><b>L'ANN</b> s'appuie d'abord sur l'heure, puis sur le niveau de congestion actuel et la charge de la route. Une
-route très chargée a tendance à se dégager ensuite. Les évolutions récentes comptent peu : l'ANN a surtout appris le
-profil type d'une journée.</p>
-<figure><img src="../../resultats/osm/xai/xai_agent_permutation.png" style="width:78%"><figcaption>Figure 5. Part des décisions de l'agent qui changent quand un groupe d'informations est mélangé.</figcaption></figure>
-<p><b>L'agent</b> se fonde surtout sur les estimations du temps restant jusqu'à la destination, et beaucoup
-moins sur le temps de la seule route suivante : il regarde le chemin entier, puis le ralentissement du virage.</p>
-<p>Côté utilisateur, l'application explique chaque recommandation : durée prévue maintenant, dans 15 et 30 minutes,
-probabilité de bouchon et raisons du score de risque (virages à gauche sans feu, stops, grands axes, pluie).</p>
-
-<h2 id="s7"><span class="num">7</span>Application : API et appli Android</h2>
+<h2 id="s6"><span class="num">6</span>Application : API et appli Android</h2>
 <p>Le serveur (Flask) reçoit un départ et une destination. Il demande jusqu'à trois itinéraires à TomTom, les place
 sur notre réseau, puis note chacun : durée maintenant, dans 15 et dans 30 minutes (avec l'évolution prévue par
 l'ANN), probabilité de bouchon et risque. Il ajoute l'itinéraire de l'agent et recommande celui qui minimise
@@ -323,15 +357,19 @@ temps + λ × risque pour le profil choisi.</p>
 heure d'arrivée souhaitée (« Arriver avant ») et de se faire guider. En route, elle revérifie le trafic toutes les
 3 minutes et propose un chemin alternatif s'il fait gagner au moins 3 minutes. Un mode démo simule le déplacement
 de la voiture.</p>
-<figure><img src="../captures_application.jpg" style="width:72%"><figcaption>Figure 6. Application Android : liste des itinéraires, puis guidage.</figcaption></figure>
+<p>Côté utilisateur, l'application explique chaque recommandation : durée prévue maintenant, dans 15 et 30 minutes,
+probabilité de bouchon et raisons du score de risque (virages à gauche sans feu, stops, grands axes, pluie).</p>
+<figure><img src="../captures_application.jpg" style="width:58%"><figcaption>Figure 6. Application Android : liste des itinéraires, puis guidage.</figcaption></figure>
 
-<h2 id="s8"><span class="num">8</span>Bilan et limites</h2>
+<h2 id="s7"><span class="num">7</span>Bilan et limites</h2>
 <p><b>Ce qui fonctionne.</b> La chaîne est complète : réseau réel, simulateur calé sur TomTom (rapport 1,00,
 r = 0,86), ANN fiable même dans les cas difficiles (R² = 0,91), agent qui respecte le profil choisi par le
 conducteur (coût 22,75 contre 25,96 pour la première version), API et application mobile utilisables.</p>
-<p><b>Ce que nous avons appris.</b> Partir d'une estimation de base par plus court chemin rend l'apprentissage bien
-plus efficace qu'un agent qui apprend tout seul. Il faut aussi que l'objectif compte le risque de toutes les
-manœuvres du trajet et que l'agent connaisse le profil choisi : c'est ce qui a le plus amélioré ses résultats.</p>
+<p><b>Ce que nous avons appris.</b> Sur les quatre algorithmes essayés, le Q-learning tabulaire ne passe pas à
+l'échelle, le DQN et le D3QN apprennent à rouler correctement, et le D3QN résiduel donne les meilleurs trajets parce
+qu'il part d'une estimation de base par plus court chemin et n'apprend que des corrections. Ses décisions reposent
+surtout sur le temps restant jusqu'à la destination par chaque route. Enfin, donner le profil à l'agent et compter le
+risque de toutes les manœuvres du trajet est ce qui a le plus amélioré ses résultats.</p>
 <p><b>Limites.</b> Le trafic est simulé et calé sur 20 trajets d'un jeudi matin seulement ; l'ANN n'a pas été
 confronté à des mesures réelles, faute de flux TomTom pour la Tunisie. Avec des données de trafic réelles, moins
 prévisibles, l'agent pourrait être réentraîné et évalué dans des conditions plus proches de la réalité.</p>
