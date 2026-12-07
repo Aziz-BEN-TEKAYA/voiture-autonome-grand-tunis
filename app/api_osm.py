@@ -8,6 +8,8 @@ POST /api/itineraires          {origine, destination, depart, profil, arrivee_av
 POST /api/suivi                {troncons, position, depart, destination, profil, alternative}
                                -> alerte bouchon / incident sur la suite du trajet, et chemin alternatif s'il
                                   fait gagner >= 3 min (cherché si alerte, ou si alternative=true)
+                               incident_simule (démo) : true = accident placé devant la voiture ; liste de
+                               tronçons = accident déjà placé (renvoyé dans la réponse, champ incident_simule)
 GET  /api/sante                état du serveur et quotas du jour
 Coordonnées : {"lat": .., "lon": ..} ou [lat, lon].
 """
@@ -80,7 +82,8 @@ def creer_blueprint(service):
             dest = d.get("destination")
             return jsonify(service.suivre([int(e) for e in d.get("troncons", [])], _coord(d.get("position"), "position"),
                                           d.get("depart"), _coord(dest, "destination") if dest is not None else None,
-                                          d.get("profil", "equilibre"), bool(d.get("alternative", False))))
+                                          d.get("profil", "equilibre"), bool(d.get("alternative", False)),
+                                          d.get("incident_simule")))
         except ErreurItineraire as exc:
             return jsonify({"erreur": str(exc)}), 400
 

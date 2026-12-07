@@ -24,6 +24,7 @@ class _RechercheEcranState extends State<RechercheEcran> {
   Lieu? _arrivee;
   String _profil = 'equilibre';
   TimeOfDay? _arriveeAvant; // facultatif : « Arriver avant 08:30 »
+  bool _heurePointe = false; // démo : départ imposé à 8 h 00 (trafic de pointe quelle que soit l'heure réelle)
   final _cleDepart = GlobalKey<ChampLieuState>();
   final _cleArrivee = GlobalKey<ChampLieuState>();
 
@@ -38,7 +39,12 @@ class _RechercheEcranState extends State<RechercheEcran> {
     FocusScope.of(context).unfocus();
     Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => ResultatsEcran(
-          reglages: widget.reglages, depart: _depart!, arrivee: _arrivee!, profil: _profil, arriveeAvant: _arriveeAvant),
+          reglages: widget.reglages,
+          depart: _depart!,
+          arrivee: _arrivee!,
+          profil: _profil,
+          arriveeAvant: _arriveeAvant,
+          departDemo: _heurePointe ? prochaineHeurePointe(DateTime.now()) : null),
     ));
   }
 
@@ -133,7 +139,19 @@ class _RechercheEcranState extends State<RechercheEcran> {
               child: Text('Chaque itinéraire indiquera si vous arrivez à l\'heure, d\'après la durée prévue.',
                   style: Theme.of(context).textTheme.bodySmall),
             ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 8),
+          SwitchListTile(
+            key: const Key('demo_heure_pointe'),
+            contentPadding: EdgeInsets.zero,
+            secondary: const Icon(Icons.traffic),
+            title: const Text('Démo heure de pointe'),
+            subtitle: Text(_heurePointe
+                ? 'Départ simulé ${joursSemaine[prochaineHeurePointe(DateTime.now()).weekday - 1]} à 8 h 00'
+                : 'Simule un départ à 8 h 00 pour voir les bouchons'),
+            value: _heurePointe,
+            onChanged: (v) => setState(() => _heurePointe = v),
+          ),
+          const SizedBox(height: 12),
           FilledButton.icon(
             key: const Key('bouton_calculer'),
             onPressed: pret ? _calculer : null,

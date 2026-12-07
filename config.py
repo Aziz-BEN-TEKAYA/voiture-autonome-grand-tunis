@@ -226,6 +226,8 @@ API = {
     "alternative_gain_min": 3,                 # en route : itinéraire alternatif proposé s'il fait gagner >= 3 min
     "alternative_gain_relatif": 0.10,          # ... et >= 10 % du temps restant
     "alternative_recouvrement_max": 0.8,       # au-delà de 80 % de tronçons communs, c'est le même chemin
+    "demo_accident_retard_min": 15,            # démo : accident simulé = 15 min perdues si on passe par les tronçons bloqués
+    "demo_accident_part": (0.3, 0.12),         # ... placé à 30 % de la suite du trajet, sur 12 % de ses tronçons (>= 2)
     "graine_scenarios": 7000,                  # graines 7000 + 7 i + jour_semaine (jamais vues à l'entraînement)
     "points_flux_ia": 3,                       # appels Traffic Flow pour estimer le trafic réel sur l'itinéraire IA
     # Traffic Incidents : vérifié le 03/12/2026, 0 incident sur l'emprise du Grand Tunis (et sur Alger) au même

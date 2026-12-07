@@ -44,6 +44,7 @@ class NavigationEcran extends StatefulWidget {
     required this.arrivee,
     this.demo = false,
     this.profil = 'equilibre',
+    this.heureDepart,
   });
   final Reglages reglages;
   final Itineraire itineraire;
@@ -51,6 +52,7 @@ class NavigationEcran extends StatefulWidget {
   final Lieu arrivee;
   final bool demo; // voiture virtuelle au lieu du GPS
   final String profil; // profil de conduite, réutilisé pour chercher un chemin alternatif
+  final DateTime? heureDepart; // démo heure de pointe : heure de départ imposée (sinon maintenant)
 
   @override
   State<NavigationEcran> createState() => _NavigationEcranState();
@@ -74,15 +76,30 @@ class _NavigationEcranState extends State<NavigationEcran> {
   bool _verification = false;
   SimulateurTrajet? _simulation;
   late List<PortionTrafic> _trafic = _it.trafic; // saturation affichée (suite du trajet)
-  final DateTime _heureDepart = DateTime.now();
+  late final DateTime _heureDepart = widget.heureDepart ?? DateTime.now();
+  final _chronoTrajet = Stopwatch()..start();
   double _secondesSimuleesAvant = 0; // démo : temps simulé sur les tracés précédents (avant un changement de chemin)
+  List<int>? _accident; // démo : null = pas d'accident ; [] = à placer ; sinon tronçons bloqués (renvoyés au serveur)
 
-  /// Démo : heure du trajet simulé (départ + distance parcourue / vitesse), sinon null (le serveur prend maintenant).
+  /// Heure du trafic à envoyer au serveur : en démo, départ + distance parcourue / vitesse ; avec une heure de départ
+  /// imposée (démo heure de pointe) en GPS, départ + temps écoulé ; sinon null (le serveur prend maintenant).
   DateTime? get _heureSimulee {
     final sim = _simulation;
-    if (sim == null) return null;
-    final s = _secondesSimuleesAvant + sim.parcouru / sim.vitesseMS;
-    return _heureDepart.add(Duration(seconds: s.round()));
+    if (sim != null) {
+      final s = _secondesSimuleesAvant + sim.parcouru / sim.vitesseMS;
+      return _heureDepart.add(Duration(seconds: s.round()));
+    }
+    return widget.heureDepart?.add(_chronoTrajet.elapsed);
+  }
+
+  /// Démo : accident simulé devant la voiture ; la vérification suivante le signale et cherche un autre chemin.
+  void _simulerAccident() {
+    setState(() {
+      _accident = [];
+      _gainRefuse = null;
+      _derniereAlerte = null;
+    });
+    _verifier(alternative: true);
   }
 
   @override
@@ -142,6 +159,8 @@ class _NavigationEcranState extends State<NavigationEcran> {
       _trafic = _it.trafic;
       _secondesSimuleesAvant = 0;
       _gainRefuse = null;
+      _accident = null;
+      _derniereAlerte = null;
     });
     _guidage = Guidage(_it.points, _it.instructions);
     _demarrerDemo();
@@ -180,8 +199,13 @@ class _NavigationEcranState extends State<NavigationEcran> {
     try {
       final troncons = _it.troncons;
       final s = await widget.reglages.api.suivi(troncons, p,
-          destination: widget.arrivee.position, profil: widget.profil, alternative: alternative, heure: _heureSimulee);
+          destination: widget.arrivee.position,
+          profil: widget.profil,
+          alternative: alternative,
+          heure: _heureSimulee,
+          incidentSimule: _accident == null ? null : (_accident!.isEmpty ? true : _accident));
       if (!mounted || !identical(troncons, _it.troncons)) return; // chemin changé entre-temps : réponse périmée
+      if (_accident != null && s.incidentSimule.isNotEmpty) _accident = s.incidentSimule; // accident placé : il reste là
       setState(() {
         _dernierSuivi = s;
         _heureSuivi = DateTime.now();
@@ -446,6 +470,13 @@ class _NavigationEcranState extends State<NavigationEcran> {
             icon: Icon(sim.enPause ? Icons.play_arrow : Icons.pause),
           ),
           IconButton(tooltip: 'Recommencer', onPressed: _recommencer, icon: const Icon(Icons.replay)),
+          IconButton(
+            key: const Key('demo_accident'),
+            tooltip: 'Simuler un accident devant la voiture',
+            onPressed: _accident != null || _verification || sim.termine ? null : _simulerAccident,
+            icon: const Icon(Icons.car_crash),
+            color: const Color(0xFFC62828),
+          ),
           SegmentedButton<int>(
             showSelectedIcon: false,
             style: const ButtonStyle(visualDensity: VisualDensity.compact),

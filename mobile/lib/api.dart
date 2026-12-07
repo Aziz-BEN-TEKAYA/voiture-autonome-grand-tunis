@@ -209,6 +209,7 @@ class Suivi {
     this.probaBouchon,
     this.alternative,
     this.trafic = const [],
+    this.incidentSimule = const [],
   });
   final bool alerte;
   final List<String> messages;
@@ -217,6 +218,7 @@ class Suivi {
   final double? probaBouchon;
   final Alternative? alternative;
   final List<PortionTrafic> trafic; // saturation de la suite du trajet, à l'heure de la vérification
+  final List<int> incidentSimule; // démo : tronçons bloqués par l'accident simulé
 
   factory Suivi.fromJson(Map<String, dynamic> j) => Suivi(
         alerte: (j['alerte'] ?? false) as bool,
@@ -225,6 +227,7 @@ class Suivi {
         ratio15: (j['ratio_15min'] as num?)?.toDouble(),
         probaBouchon: (j['proba_bouchon'] as num?)?.toDouble(),
         trafic: lirePortions(j['trafic']),
+        incidentSimule: [for (final e in (j['incident_simule'] ?? const []) as List) (e as num).toInt()],
         alternative: j['alternative'] is Map ? Alternative.fromJson(j['alternative'] as Map<String, dynamic>) : null,
       );
 }
@@ -309,8 +312,10 @@ class ApiClient {
   }
 
   /// [arriveeAvant] « HH:MM » facultatif : le serveur dit alors pour chaque itinéraire « à l'heure » ou le retard.
-  Future<Resultat> itineraires(LatLng origine, LatLng destination, String profil, {String? arriveeAvant}) async {
+  Future<Resultat> itineraires(LatLng origine, LatLng destination, String profil,
+      {String? arriveeAvant, DateTime? depart}) async {
     final corps = jsonEncode({
+      if (depart != null) 'depart': heureTunis(depart), // démo heure de pointe : départ imposé
       'origine': {'lat': origine.latitude, 'lon': origine.longitude},
       'destination': {'lat': destination.latitude, 'lon': destination.longitude},
       'profil': profil,
@@ -328,11 +333,17 @@ class ApiClient {
   /// Avec [destination], le serveur peut proposer un chemin alternatif : il le cherche s'il prévoit un bouchon
   /// ou un incident, ou si [alternative] est vrai (recherche plus lente : itinéraires recalculés).
   Future<Suivi> suivi(List<int> troncons, LatLng position,
-      {LatLng? destination, String profil = 'equilibre', bool alternative = false, DateTime? heure}) async {
+      {LatLng? destination,
+      String profil = 'equilibre',
+      bool alternative = false,
+      DateTime? heure,
+      Object? incidentSimule}) async {
     final corps = jsonEncode({
       'troncons': troncons,
       // Mode démo : heure simulée du trajet (le trafic prévu avance avec la voiture virtuelle)
-      if (heure != null) 'depart': heure.toUtc().toIso8601String(),
+      if (heure != null) 'depart': heureTunis(heure),
+      // Démo : true = accident simulé devant la voiture ; liste de tronçons = accident déjà placé
+      'incident_simule': ?incidentSimule,
       'position': {'lat': position.latitude, 'lon': position.longitude},
       if (destination != null) ...{
         'destination': {'lat': destination.latitude, 'lon': destination.longitude},
@@ -348,6 +359,23 @@ class ApiClient {
 }
 
 // ------------------------------------------------------------------ formats
+/// Heure « murale » sans fuseau (AAAA-MM-JJTHH:MM) : le serveur la lit comme l'heure de Tunis.
+String heureTunis(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}'
+    'T${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+
+/// Démo heure de pointe : prochain jour ouvré à 8 h 00 (aujourd'hui s'il n'est pas encore 7 h 58).
+DateTime prochaineHeurePointe(DateTime maintenant) {
+  var d = DateTime(maintenant.year, maintenant.month, maintenant.day, 8);
+  if (!d.isAfter(maintenant.add(const Duration(minutes: 2)))) d = DateTime(d.year, d.month, d.day + 1, 8);
+  while (d.weekday > DateTime.friday) {
+    d = DateTime(d.year, d.month, d.day + 1, 8);
+  }
+  return d;
+}
+
+const joursSemaine = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+
 String formatDuree(int? secondes) {
   if (secondes == null) return '—';
   final m = (secondes / 60).round();

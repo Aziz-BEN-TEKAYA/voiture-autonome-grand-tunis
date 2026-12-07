@@ -310,3 +310,35 @@ def test_flux_desactive_si_tomtom_ne_couvre_pas(service, monkeypatch):
     assert len(appels) == config.API["points_flux_ia"]          # 3 appels la 1re fois, plus aucun ensuite
     ia = d2["itineraires"][-1]
     assert ia["source_duree"] == "modèle recalé sur TomTom" and ia["duree_maintenant_s"] > 0
+
+
+def test_accident_simule_demo(client, service, monkeypatch):
+    """Démo : accident placé devant la voiture -> alerte, portion « bloqué » sur la carte, tronçons renvoyés ;
+    renvoyé tel quel ensuite, il reste au même endroit. L'alternative compte 15 min de plus pour le trajet bloqué."""
+    rep, _ = faux_tomtom(service)
+    monkeypatch.setattr(tomtom, "incidents", lambda bbox=None: [])
+    ch = rep["routes"][0]["_troncons"]
+    demain = (dt.datetime.now(dt.timezone(dt.timedelta(hours=1))) + dt.timedelta(days=1)).replace(hour=14, minute=0)
+    corps = {"troncons": ch, "position": list(BAB_BHAR), "depart": demain.isoformat()}
+    sans = client.post("/api/suivi", json=corps).get_json()
+    assert sans["incident_simule"] == [] and not any("simulé" in m for m in sans["messages"])
+    d = client.post("/api/suivi", json={**corps, "incident_simule": True}).get_json()
+    bloques = d["incident_simule"]
+    assert len(bloques) >= 2 and set(bloques) <= set(ch) and bloques[0] != ch[0]
+    assert d["alerte"] and any("Accident simulé" in m for m in d["messages"])
+    assert any(p["niveau"] == 3 for p in d["trafic"])
+    encore = client.post("/api/suivi", json={**corps, "incident_simule": bloques}).get_json()
+    assert encore["incident_simule"] == bloques
+    # Sur un autre chemin (sans les tronçons bloqués) : plus d'alerte d'accident
+    autre = client.post("/api/suivi", json={**corps, "troncons": rep["routes"][1]["_troncons"],
+                                            "incident_simule": bloques}).get_json()
+    assert set(autre["incident_simule"]) <= set(rep["routes"][1]["_troncons"])
+    # Alternative : le trajet bloqué compte 15 min de plus, un chemin qui l'évite est proposé
+    reste = [1, 2, 3, 4, 5]
+    candidats = {"itineraires": [{"id": "tomtom_1", "troncons": [10, 11, 12]}]}
+    monkeypatch.setattr(service, "calculer", lambda *a, **k: candidats)
+    monkeypatch.setattr(service, "prevoir", lambda t, dep, fr=None: {"maintenant_min": 20.0, "ratio": {5: 1.0, 15: 1.0, 30: 1.0}})
+    stats = {"maintenant_min": 20.0, "ratio": {5: 1.0}}
+    assert service.alternative(BAB_BHAR, AEROPORT, reste, stats, demain) is None           # même durée : rien
+    alt = service.alternative(BAB_BHAR, AEROPORT, reste, stats, demain, bloques=[3])
+    assert alt["gain_min"] == config.API["demo_accident_retard_min"]

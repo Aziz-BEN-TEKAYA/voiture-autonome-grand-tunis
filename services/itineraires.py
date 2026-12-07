@@ -493,7 +493,23 @@ class ServiceItineraires:
                 "explication": ("Durée prévue = durée actuelle (trafic en direct) x évolution prévue par notre modèle de trafic ;"
                                 "recommandé = minimum de durée + poids x points de risque.")}
 
-    def suivre(self, troncons, position, depart=None, destination=None, profil="equilibre", chercher_alternative=False):
+    def troncons_accident_simule(self, reste, demande):
+        """Démo : tronçons bloqués par un accident simulé. demande = True : on en place un devant la voiture
+        (à 30 % de la suite du trajet) ; liste : accident déjà placé, on garde ceux encore sur la suite du trajet."""
+        if not demande:
+            return []
+        if isinstance(demande, (list, tuple)):
+            sur_trajet = set(reste)
+            return [int(e) for e in demande if int(e) in sur_trajet]
+        debut, part = config.API["demo_accident_part"]
+        n = len(reste)
+        if n < 4:
+            return []
+        i0 = max(1, int(n * debut))
+        return [int(e) for e in reste[i0:i0 + max(2, int(n * part))]]
+
+    def suivre(self, troncons, position, depart=None, destination=None, profil="equilibre", chercher_alternative=False,
+               incident_simule=None):
         """Re-vérification en route (appli, toutes les 3 min) : bouchon prévu sur la partie restante ?
         N'appelle TomTom que pour les incidents (1 appel / 10 min grâce au cache).
         Si destination est donnée, cherche aussi un chemin alternatif depuis la position actuelle, mais seulement
@@ -507,6 +523,13 @@ class ServiceItineraires:
         reste = [int(e) for e in troncons[idx:]]
         stats = self.prevoir(reste, depart)
         alertes = []
+        bloques = self.troncons_accident_simule(reste, incident_simule)
+        if bloques:
+            km = float(self.R.longueur[bloques].sum()) / 1000
+            alertes.append(f"Accident simulé (démo) sur votre route : circulation bloquée sur {km:.1f} km "
+                           f"(+{config.API['demo_accident_retard_min']} min)")
+            stats["saturation"] = stats["saturation"].copy()
+            stats["saturation"][[reste.index(e) for e in bloques]] = 5.0     # niveau « bloqué » sur la carte
         if stats["ratio"][15] > RR["seuil_bouchon"] or stats["proba_bouchon"] >= 0.5:
             alertes.append(f"Bouchon prévu sur la suite du trajet (x{stats['ratio'][15]:.2f} dans 15 min, "
                            f"probabilité {stats['proba_bouchon']:.0%})")
@@ -520,13 +543,13 @@ class ServiceItineraires:
             pass
         alternative = None
         if destination is not None and (alertes or chercher_alternative):
-            alternative = self.alternative(position, destination, reste, stats, depart, profil)
+            alternative = self.alternative(position, destination, reste, stats, depart, profil, bloques)
         return {"troncons_restants": len(reste), "minutes_restantes": round(stats["maintenant_min"], 1),
                 "ratio_15min": round(stats["ratio"][15], 2), "proba_bouchon": round(stats["proba_bouchon"], 2),
-                "trafic": self.trafic_carte(reste, stats["saturation"]),
+                "trafic": self.trafic_carte(reste, stats["saturation"]), "incident_simule": bloques,
                 "alerte": bool(alertes), "messages": alertes, "alternative": alternative}
 
-    def alternative(self, position, destination, reste, stats_reste, depart, profil="equilibre"):
+    def alternative(self, position, destination, reste, stats_reste, depart, profil="equilibre", bloques=()):
         """Meilleur autre chemin depuis la position actuelle, s'il vaut la peine d'en changer.
         Les deux durées (suite du trajet actuel et alternative) viennent du même modèle de trafic, horizon 5 min,
         pour que la comparaison soit juste. Renvoie None si rien ne fait gagner assez de temps."""
@@ -535,7 +558,9 @@ class ServiceItineraires:
             res = self.calculer(position, destination, depart.isoformat(), profil)
         except ErreurItineraire:          # presque arrivé, hors zone, aucun itinéraire...
             return None
-        t_reste = stats_reste["maintenant_min"] * stats_reste["ratio"][5]
+        retard = config.API["demo_accident_retard_min"]
+        bloques = set(bloques)
+        t_reste = stats_reste["maintenant_min"] * stats_reste["ratio"][5] + (retard if bloques & set(reste) else 0)
         actuel = set(reste)
         meilleur, t_meilleur = None, None
         for r in res["itineraires"]:
@@ -545,7 +570,7 @@ class ServiceItineraires:
             if communs > A["alternative_recouvrement_max"]:
                 continue                  # c'est le trajet actuel (ou presque)
             s = self.prevoir(r["troncons"], depart)
-            t = s["maintenant_min"] * s["ratio"][5]
+            t = s["maintenant_min"] * s["ratio"][5] + (retard if bloques & set(r["troncons"]) else 0)
             if t_meilleur is None or t < t_meilleur:
                 meilleur, t_meilleur = r, t
         if meilleur is None:

@@ -74,12 +74,19 @@ Widget attributionOsm() => SimpleAttributionLayer.singleLink(text: '© contribut
 
 class ResultatsEcran extends StatefulWidget {
   const ResultatsEcran(
-      {super.key, required this.reglages, required this.depart, required this.arrivee, required this.profil, this.arriveeAvant});
+      {super.key,
+      required this.reglages,
+      required this.depart,
+      required this.arrivee,
+      required this.profil,
+      this.arriveeAvant,
+      this.departDemo});
   final Reglages reglages;
   final Lieu depart;
   final Lieu arrivee;
   final String profil;
   final TimeOfDay? arriveeAvant;
+  final DateTime? departDemo; // démo heure de pointe : heure de départ imposée
 
   @override
   State<ResultatsEcran> createState() => _ResultatsEcranState();
@@ -107,7 +114,8 @@ class _ResultatsEcranState extends State<ResultatsEcran> {
     try {
       final h = widget.arriveeAvant;
       final r = await widget.reglages.api.itineraires(widget.depart.position, widget.arrivee.position, _profil,
-          arriveeAvant: h == null ? null : '${h.hour.toString().padLeft(2, '0')}:${h.minute.toString().padLeft(2, '0')}');
+          arriveeAvant: h == null ? null : '${h.hour.toString().padLeft(2, '0')}:${h.minute.toString().padLeft(2, '0')}',
+          depart: widget.departDemo);
       if (!mounted) return;
       final reco = r.itineraires.indexWhere((i) => i.recommandee);
       final carteDejaAffichee = _resultat != null;
@@ -146,7 +154,13 @@ class _ResultatsEcranState extends State<ResultatsEcran> {
     Navigator.of(context).push(MaterialPageRoute(
       builder: (_) =>
           NavigationEcran(
-              reglages: widget.reglages, itineraire: it, couleur: couleur, arrivee: widget.arrivee, demo: demo, profil: _profil),
+              reglages: widget.reglages,
+              itineraire: it,
+              couleur: couleur,
+              arrivee: widget.arrivee,
+              demo: demo,
+              profil: _profil,
+              heureDepart: widget.departDemo),
     ));
   }
 
@@ -281,6 +295,11 @@ class _ResultatsEcranState extends State<ResultatsEcran> {
                 ),
               ),
               if (_erreur != null) _bandeau(_erreur!, Icons.error_outline),
+              if (widget.departDemo != null)
+                _bandeau(
+                    'Démo heure de pointe : départ simulé ${joursSemaine[widget.departDemo!.weekday - 1]} '
+                    'à ${formatHeure(widget.departDemo)}',
+                    Icons.traffic),
               for (final a in r.avertissements) _bandeau(a, Icons.info_outline),
               if (r.arriveeAvant != null)
                 _bandeau(
