@@ -80,6 +80,10 @@ class _NavigationEcranState extends State<NavigationEcran> {
   final _chronoTrajet = Stopwatch()..start();
   double _secondesSimuleesAvant = 0; // démo : temps simulé sur les tracés précédents (avant un changement de chemin)
   List<int>? _accident; // démo : null = pas d'accident ; [] = à placer ; sinon tronçons bloqués (renvoyés au serveur)
+  Itineraire? _altProposee; // chemin proposé, dessiné en pointillés verts pendant la proposition
+  final List<List<LatLng>> _anciensTraces = []; // tracés abandonnés, gardés en gris pour voir le changement
+  int _nbChangements = 0;
+  double _minutesGagnees = 0;
 
   /// Heure du trafic à envoyer au serveur : en démo, départ + distance parcourue / vitesse ; avec une heure de départ
   /// imposée (démo heure de pointe) en GPS, départ + temps écoulé ; sinon null (le serveur prend maintenant).
@@ -161,6 +165,9 @@ class _NavigationEcranState extends State<NavigationEcran> {
       _gainRefuse = null;
       _accident = null;
       _derniereAlerte = null;
+      _anciensTraces.clear();
+      _nbChangements = 0;
+      _minutesGagnees = 0;
     });
     _guidage = Guidage(_it.points, _it.instructions);
     _demarrerDemo();
@@ -231,24 +238,70 @@ class _NavigationEcranState extends State<NavigationEcran> {
   Future<void> _proposerAlternative(Alternative alt, String? alerte) async {
     if (_dialogueOuvert) return;
     _dialogueOuvert = true;
-    final facteur = _simulation?.acceleration ?? 1;
+    // Démo : la voiture s'arrête pendant la proposition, le temps de comparer les deux chemins
+    final sim = _simulation;
+    final etaitEnPause = sim?.enPause ?? false;
+    if (sim != null) sim.enPause = true;
+    // La carte montre le trajet actuel et le chemin proposé (pointillés verts)
+    setState(() {
+      _altProposee = alt.itineraire;
+      _suivre = false;
+    });
+    _cadrerSur([...alt.itineraire.points, ..._resteDuTrajet()]);
     final accepte = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
-      builder: (c) => DialogueAlternative(alt: alt, alerte: alerte, secondes: (delaiBasculeAuto / facteur).ceil().clamp(3, 10)),
+      barrierColor: Colors.black12, // carte visible derrière
+      builder: (c) => DialogueAlternative(alt: alt, alerte: alerte),
     );
     _dialogueOuvert = false;
     if (!mounted) return;
+    setState(() {
+      _altProposee = null;
+      _suivre = true;
+    });
     if (accepte == true) {
+      _nbChangements++;
+      _minutesGagnees += alt.gainMin;
       _changerItineraire(alt.itineraire);
     } else {
       _gainRefuse = alt.gainMin;
+      if (sim != null && identical(sim, _simulation)) setState(() => sim.enPause = etaitEnPause);
+    }
+    if (_position != null) _carte.move(_position!, 16);
+  }
+
+  /// Points du tracé actuel encore devant la voiture (pour cadrer la carte sur la suite du trajet).
+  List<LatLng> _resteDuTrajet() {
+    final p = _position;
+    if (p == null) return _it.points;
+    const d = Distance();
+    var iMin = 0;
+    var dMin = double.infinity;
+    for (var i = 0; i < _it.points.length; i++) {
+      final di = d.as(LengthUnit.Meter, p, _it.points[i]);
+      if (di < dMin) {
+        dMin = di;
+        iMin = i;
+      }
+    }
+    return _it.points.sublist(iMin);
+  }
+
+  void _cadrerSur(List<LatLng> pts) {
+    if (pts.length < 2) return;
+    try {
+      _carte.fitCamera(CameraFit.bounds(
+          bounds: LatLngBounds.fromPoints(pts), padding: const EdgeInsets.fromLTRB(40, 60, 40, 320)));
+    } catch (_) {
+      // carte pas encore affichée
     }
   }
 
   void _changerItineraire(Itineraire nouveau) {
     if (nouveau.points.length < 2) return;
     setState(() {
+      _anciensTraces.add(_resteDuTrajet());
       _it = nouveau;
       _trafic = nouveau.trafic;
       _guidage = Guidage(nouveau.points, nouveau.instructions);
@@ -265,8 +318,9 @@ class _NavigationEcranState extends State<NavigationEcran> {
       _simulation!.acceleration = a;
       _programmerVerification();
     }
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Nouveau chemin : suivez les instructions')));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        duration: const Duration(seconds: 5),
+        content: Text('Nouveau chemin (${nouveau.nom}) : suivez les instructions')));
   }
 
   void _alerte(String message) {
@@ -372,10 +426,25 @@ class _NavigationEcranState extends State<NavigationEcran> {
               ),
               children: [
                 coucheOsm(),
+                // Tracés abandonnés après un changement de chemin (gris)
+                PolylineLayer(polylines: [
+                  for (final t in _anciensTraces)
+                    if (t.length >= 2) Polyline(points: t, strokeWidth: 5, color: Colors.grey.withValues(alpha: 0.7)),
+                ]),
                 PolylineLayer(polylines: [
                   Polyline(points: it.points, strokeWidth: 7, color: widget.couleur, borderStrokeWidth: 2, borderColor: Colors.white),
                 ]),
                 PolylineLayer(polylines: polylignesTrafic(_trafic)),
+                // Chemin proposé (pendant la proposition) : pointillés verts
+                if (_altProposee != null)
+                  PolylineLayer(polylines: [
+                    Polyline(
+                      points: _altProposee!.points,
+                      strokeWidth: 7,
+                      color: const Color(0xFF2E7D32),
+                      pattern: StrokePattern.dashed(segments: const [14, 8]),
+                    ),
+                  ]),
                 MarkerLayer(markers: [
                   Marker(point: widget.arrivee.position, width: 40, height: 40, alignment: Alignment.topCenter,
                       child: const Icon(Icons.place, color: Color(0xFFC62828), size: 40)),
@@ -436,6 +505,12 @@ class _NavigationEcranState extends State<NavigationEcran> {
                             '${_dernierSuivi!.probaBouchon != null ? ' · bouchon ${(_dernierSuivi!.probaBouchon! * 100).round()} %' : ''}',
                     style: theme.textTheme.bodySmall,
                   ),
+                  if (_nbChangements > 0)
+                    Text(
+                      'Chemin changé $_nbChangements fois (−${formatDuree((_minutesGagnees * 60).round())})',
+                      key: const Key('changements_chemin'),
+                      style: theme.textTheme.bodySmall?.copyWith(color: const Color(0xFF2E7D32), fontWeight: FontWeight.bold),
+                    ),
                 ]),
               ),
               IconButton.filledTonal(
@@ -541,6 +616,8 @@ class _DialogueAlternativeState extends State<DialogueAlternative> {
     final alt = widget.alt;
     return AlertDialog(
       key: const Key('dialogue_alternative'),
+      alignment: Alignment.bottomCenter, // en bas : la carte (deux chemins) reste visible au-dessus
+      insetPadding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
       icon: const Icon(Icons.alt_route, color: Color(0xFF1565C0), size: 36),
       title: Text('Chemin plus rapide : ${formatDuree((alt.gainMin * 60).round())} de gagnées'),
       content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -548,6 +625,12 @@ class _DialogueAlternativeState extends State<DialogueAlternative> {
         Text('Trajet actuel : encore ~${formatDuree((alt.minutesActuel * 60).round())}'),
         Text('Par ${alt.itineraire.nom} : ~${formatDuree((alt.minutes * 60).round())} '
             '(${formatDistance(alt.itineraire.distanceM)}, ${libelleRisque(alt.itineraire.niveauRisque).toLowerCase()})'),
+        const SizedBox(height: 6),
+        const Row(children: [
+          Icon(Icons.more_horiz, color: Color(0xFF2E7D32)),
+          SizedBox(width: 6),
+          Expanded(child: Text('Nouveau chemin en pointillés verts sur la carte')),
+        ]),
         const SizedBox(height: 12),
         LinearProgressIndicator(value: _reste / widget.secondes),
         const SizedBox(height: 4),
