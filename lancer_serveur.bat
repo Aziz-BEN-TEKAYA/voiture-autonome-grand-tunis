@@ -1,5 +1,5 @@
 @echo off
-rem Serveur : reseau OSM du Grand Tunis, ANN + agent D3QN residuel entraines, joignable depuis le telephone (Wi-Fi).
+rem Serveur de l'API : reseau OSM du Grand Tunis, ANN + agent D3QN residuel entraines.
 chcp 65001 >nul
 cd /d "%~dp0"
 set "PY=.venv\Scripts\python.exe"
@@ -15,8 +15,8 @@ if not exist ".env" (
     exit /b 1
 )
 echo.
-echo Sur ce PC : http://localhost:5000
-echo Adresse a saisir dans l'appli Android (Reglages ^> Serveur), port 5000 :
+echo Sur ce PC : http://localhost:5000/api/sante
+echo Depuis le reseau local, port 5000 :
 powershell -NoProfile -Command "$ip = Get-NetIPAddress -AddressFamily IPv4 -InterfaceAlias 'Wi-Fi*' -ErrorAction SilentlyContinue | Where-Object { $_.IPAddress -notlike '169.254.*' } | Select-Object -First 1 -ExpandProperty IPAddress; if ($ip) { '   http://' + $ip + ':5000   (carte Wi-Fi)' } else { '   Wi-Fi introuvable : lancez ipconfig et prenez l''adresse IPv4 de votre connexion' }"
 echo.
 echo Demarrage du serveur (30 s a 1 min pour charger le reseau et les modeles)... Ctrl+C pour arreter.

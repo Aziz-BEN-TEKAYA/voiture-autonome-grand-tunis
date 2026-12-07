@@ -17,7 +17,6 @@ Tous les paramètres cités viennent de `config.py`.
 | Agents ANN + RL | DQN, D3QN, D3QN résiduel, tous avec ANN | `agents/dqn.py` |
 | Références | Dijkstra (4 variantes) et oracle | `agents/baselines.py` |
 | Évaluation | 400 trajets de test, 3 graines, tests de Wilcoxon et de Student | `experiences/comparer.py` |
-| Application | Carte Leaflet + serveur Flask | `app/` |
 
 Déroulement d'un trajet : le véhicule arrive à un carrefour. L'ANN fournit les temps prédits à t+5 pour les tronçons.
 L'agent choisit une route sortante autorisée. Le véhicule la parcourt minute par minute, à la vitesse imposée par le
@@ -277,8 +276,7 @@ python -m prediction.ann
 python -m experiences.diagnostic_scenarios
 python -m experiences.entrainer
 python -m experiences.comparer
-python lancer_carte.py
 ```
 
-Durée totale : environ 50 minutes sur CPU. La dernière commande ouvre la carte sur http://localhost:5000.
+Durée totale : environ 50 minutes sur CPU.
 Le fichier `data/trafic_historique.csv` (113 Mo) n'est pas versionné : la commande `simulateur.historique` le régénère.

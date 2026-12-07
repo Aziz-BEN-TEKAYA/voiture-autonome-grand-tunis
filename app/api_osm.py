@@ -1,4 +1,4 @@
-"""API du réseau réel (appelée par la carte web et l'application mobile). Aucune clé n'est exposée :
+"""API HTTP (JSON) du réseau réel du Grand Tunis. Aucune clé n'est exposée :
 seuls le backend et ses services appellent TomTom / OpenRouteService / Open-Meteo.
 
 GET  /api/lieux?q=...          autocomplétion (ORS, >= 3 caractères, cache 10 min)

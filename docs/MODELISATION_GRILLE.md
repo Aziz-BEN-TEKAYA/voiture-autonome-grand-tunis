@@ -14,7 +14,6 @@ python -m prediction.ann                    # ANN : entraînement + MAE/RMSE/R²
 python -m experiences.diagnostic_scenarios  # marge disponible : Dijkstra actuel / ANN / oracle (sans RL, 1 min)
 python -m experiences.entrainer             # agents ANN + RL : DQN, D3QN, D3QN résiduel × 3 graines (~40 min)
 python -m experiences.comparer              # comparaison finale + test de Wilcoxon
-python lancer_carte.py                      # application carte -> http://localhost:5000
 ```
 
 Tous les hyperparamètres et graines sont dans `config.py`.
@@ -27,7 +26,6 @@ Tous les hyperparamètres et graines sont dans `config.py`.
 | `prediction/` | `ann.py` : MLP PyTorch, découpage temporel par jours, comparaison au modèle naïf |
 | `agents/` | `qlearning.py`, `dqn.py` (DQN et D3QN = Double + Dueling), `baselines.py` (Dijkstra), `commun.py` |
 | `experiences/` | vérification, entraînement, comparaison |
-| `app/` | serveur Flask + carte Leaflet |
 | `resultats/` | figures, tableaux, modèles entraînés |
 
 ## Choix de modélisation
@@ -159,14 +157,3 @@ Conclusions :
 
 Versions précédentes archivées dans `resultats/` : `v3_sans_carrefours`, `v4_tous_sens_uniques`, `v5_sans_virages`.
 
-## Application carte
-
-- Trafic coloré façon GPS (fluide / ralenti / dense / bloqué), sur le réseau placé sur un vrai fond OpenStreetMap.
-- Trois couches : **trafic actuel**, **trafic prédit à t+5**, **anticipation** (où l'ANN voit un bouchon se former ou se résorber).
-- Choix du départ et de l'arrivée par clic, puis comparaison des trois solutions **ANN + RL** (DQN, D3QN, D3QN résiduel) : temps, distance, écart au D3QN résiduel.
-- **Lecture animée** : les voitures (flèches GPS orientées) roulent en même temps et le trafic évolue minute par minute. La caméra suit la voiture sélectionnée, son trajet parcouru se dessine, et à chaque carrefour la décision de l'agent s'affiche (options, temps actuel / prédit, valeur Q, explication), avec une pause de 2 s désactivable.
-- **Onglet Décisions** : à chaque carrefour, les options de l'agent (temps actuel, prédit, Q-valeur), avec la situation vue par l'agent à cet instant affichée sur la carte.
-- **Signalisation** (visible en zoomant) : flèches des sens uniques, panneaux stop, et feux dont la couleur
-  change en direct pendant la lecture. On voit la voiture s'arrêter au feu rouge ou au stop.
-- **Incidents à la demande** : cliquez un tronçon puis « Créer un incident » ; les itinéraires sont recalculés.
-- **Onglet Résultats** : tableau comparatif, tests statistiques, métriques de l'ANN et figures.

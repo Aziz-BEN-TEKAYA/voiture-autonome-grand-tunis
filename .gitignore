@@ -23,8 +23,3 @@ data/*
 *.log
 resultats/osm/logs/
 
-# Application mobile : sorties de compilation (l'APK est publié dans les Releases GitHub)
-*.apk
-mobile/build/
-mobile/.dart_tool/
-mobile/captures_emulateur.png

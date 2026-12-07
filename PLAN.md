@@ -29,17 +29,13 @@ Environnement : `.venv312` (Python 3.12). `config.RESEAU["source"]` = `"grille"`
 - [x] `GET /api/lieux`, `GET /api/geocode`, `POST /api/itineraires`, `POST /api/suivi`, `GET /api/sante`
 - [x] Durée prévue 5/15/30 min (TomTom x évolution ANN), proba bouchon, risque + raisons, gauches sans feu, recommandation par profil
 - [x] Itinéraire IA (D3QN résiduel, poids du risque selon le profil) chronométré par TomTom sur le tracé imposé
-- [x] Carte web `app/static/osm.html` (`python -m app.serveur --source osm`) ; 10 tests pytest (appels externes simulés)
+- [x] Serveur d'API (`python -m app.serveur`) ; 10 tests pytest (appels externes simulés)
 - Constat : TomTom Traffic Flow ne couvre pas la Tunisie (« Point too far », même sur l'A1) -> désactivé automatiquement
 - Constat : Traffic Incidents non plus (0 sur le Grand Tunis, 114 sur Paris au même moment) -> `API["incidents_tomtom"] = False`
 - [x] Appariement : premier / dernier tronçons rognés au départ / à l'arrivée réels (+10-13 % -> +3-6 % vs TomTom)
 
-## Phase 4 : application Flutter (`mobile/`, tn.esprit.voitureautonome) ✅ (Android)
-- [x] Recherche (autocomplétion /api/lieux, Ma position) -> carte + cartes d'itinéraires (profil modifiable) -> Démarrer
-      (suivi GPS + prochaine instruction, ou appli de navigation), re-vérification /api/suivi toutes les 3 min
-- [x] Réglages : adresse du serveur modifiable + « Tester la connexion » ; `flutter analyze` propre, 6 tests
-- [x] APK release `mobile/VoitureAutonome.apk` ; `lancer_serveur.bat` ; guide `mobile/INSTALL_TELEPHONE.md`
-- [ ] Test sur téléphone réel (utilisateur)
+## Phase 4 : application mobile (retirée)
+- L'application Flutter et la carte web ont été retirées du dépôt ; la dernière version est conservée par le tag `v-validation`.
 
 ## Phase 5 : documentation
 - [ ] README (FR) : installation, `.env`, ordre d'exécution, architecture, reste à faire pour iOS
@@ -59,7 +55,7 @@ Sorties dans `resultats/osm/ponctualite/` (les modèles et résultats existants 
 - Résultat : pas de gain mesurable du RL. Ponctualité agent 85,2 % (souple) contre 85,3 % pour l'a priori seul (p = 0,49)
   et 95,3 % pour le Dijkstra recalculé (qui ignore le risque). Le progrès vient de l'a priori corrigé :
   coût du profil 22,56 contre 25,96 pour l'agent actuel (−13 %) et 24,07 pour le Dijkstra recalculé
-- [ ] À décider : l'appli utilise encore `d3qnr_ann_g0.pt` (a priori myope, boucles possibles en profil « sûr »)
+- [ ] À décider : l'API utilise encore `d3qnr_ann_g0.pt` (a priori myope, boucles possibles en profil « sûr »)
 
 ## Phase 7 : IA explicable (XAI)
 
