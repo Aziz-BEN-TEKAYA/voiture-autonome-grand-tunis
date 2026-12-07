@@ -144,19 +144,59 @@ class ServiceItineraires:
             maintenant = np.array([float((j.temps[min(m0, T), t] * w).sum()) for j in js])
             prevu = {h: np.array([float((j.predictions[min(m0 + h - config.HORIZON_PRED, T), t] * w).sum()) for j in js])
                      for h in HORIZONS}
+            # Saturation de chaque tronçon maintenant (moyenne des journées simulées), pour la carte
+            saturation = np.mean([j.route[min(m0, T), t] / self.R.t_libre[t] for j in js], axis=0)
+            # Bouchon : on parcourt le trajet minute par minute ; chaque tronçon est pris à l'heure où on y entre
+            seuil_sat = RR["seuils_saturation"][1]
             echant = []
             for j in js:
                 for decalage in (0, 5, 10):
                     m = min(m0 + decalage, T)
-                    statique = float((j.temps[m, t] * w).sum())
-                    reel = 0.0
+                    reel, perte = 0.0, 0.0
                     for e, we in zip(t, w):
-                        reel += we * _temps_parcours(self.R, j, int(e), m + reel)
-                    echant.append(reel > RR["seuil_bouchon"] * statique)
+                        e = int(e)
+                        route = float(j.route[min(int(m + reel), T), e])
+                        if route >= seuil_sat * self.R.t_libre[e]:
+                            perte += we * (route - self.R.t_libre[e])
+                        reel += we * _temps_parcours(self.R, j, e, m + reel)
+                    echant.append(perte >= RR["bouchon_perte_min"])
         return {"maintenant_min": float(maintenant.mean()),
                 "ratio": {h: float(prevu[h].mean() / maintenant.mean()) for h in HORIZONS},
                 "proba_bouchon": float(np.mean(echant)),
+                "saturation": saturation,
                 "libre_min": float((self.R.t_libre[t] * w).sum())}
+
+    def trafic_carte(self, troncons, saturation, points=None, sections=()):
+        """Portions encombrées à colorer sur la carte : [{niveau 1..3, ratio, source, points}].
+        Modèle : tronçons OSM consécutifs de même niveau fusionnés. TomTom (trafic en direct) : sections TRAFFIC
+        de l'itinéraire, dessinées par-dessus. Les portions fluides (niveau 0) ne sont pas envoyées."""
+        s1, s2, s3 = RR["seuils_saturation"]
+        out = []
+        for e, r in zip(troncons, saturation):
+            niveau = 0 if r < s1 else 1 if r < s2 else 2 if r < s3 else 3
+            if niveau == 0:
+                continue
+            geo = [[round(la, 6), round(lo, 6)] for la, lo in self.R.geometries[int(e)]]
+            prec = out[-1] if out else None
+            if prec and prec["niveau"] == niveau and prec["_fin"] == int(self.R.u[e]):
+                prec["points"] += geo[1:]
+                prec["ratio"] = max(prec["ratio"], round(float(r), 2))
+            else:
+                out.append({"niveau": niveau, "ratio": round(float(r), 2), "source": "modele", "points": geo})
+            out[-1]["_fin"] = int(self.R.v[e])
+        for x in out:
+            x.pop("_fin")
+        for s in sections:
+            if s.get("simpleCategory") not in ("JAM", "ROAD_CLOSURE") or not points:
+                continue
+            i, k = s.get("startPointIndex", 0), s.get("endPointIndex", 0)
+            if k <= i or i >= len(points):
+                continue
+            mag = s.get("magnitudeOfDelay", 0) or 0
+            niveau = 3 if s.get("simpleCategory") == "ROAD_CLOSURE" or mag == 3 else 2 if mag in (2, 4) else 1
+            out.append({"niveau": niveau, "ratio": None, "source": "tomtom",
+                        "points": [[round(la, 6), round(lo, 6)] for la, lo in points[i:k + 1]]})
+        return out
 
     # ------------------------------------------------------------ risque
     def _controle_proche(self, lat, lon):
@@ -423,7 +463,15 @@ class ServiceItineraires:
                 r["source_duree"] = "modèle (sans trafic réel)"
             r["duree_prevue_s"] = {str(h): round(base * stats["ratio"][h]) if stats else None for h in HORIZONS}
             r["duree_maintenant_s"] = round(base) if base else None
-            r["proba_bouchon"] = round(stats["proba_bouchon"], 2) if stats else None
+            proba = stats["proba_bouchon"] if stats else None
+            if est_maintenant:   # bouchon signalé en direct sur le tracé : on y sera dans quelques minutes
+                for s in r["sections"]:
+                    if s.get("simpleCategory") == "JAM":
+                        p = RR["proba_bouchon_signale"].get(s.get("magnitudeOfDelay", 0) or 0, 0.0)
+                        proba = max(proba or 0.0, p)
+            r["proba_bouchon"] = round(proba, 2) if proba is not None else None
+            r["trafic"] = self.trafic_carte(r["troncons"], stats["saturation"], r["points"], r["sections"]) if stats \
+                else self.trafic_carte([], [], r["points"], r["sections"])
             r["risque"] = self.evaluer_risque(r["troncons"], r["points"],
                                               None if r["id"] == "ia" else r["instructions"],
                                               r["sections"], incidents, pluie, r.get("fractions"))
@@ -475,6 +523,7 @@ class ServiceItineraires:
             alternative = self.alternative(position, destination, reste, stats, depart, profil)
         return {"troncons_restants": len(reste), "minutes_restantes": round(stats["maintenant_min"], 1),
                 "ratio_15min": round(stats["ratio"][15], 2), "proba_bouchon": round(stats["proba_bouchon"], 2),
+                "trafic": self.trafic_carte(reste, stats["saturation"]),
                 "alerte": bool(alertes), "messages": alertes, "alternative": alternative}
 
     def alternative(self, position, destination, reste, stats_reste, depart, profil="equilibre"):

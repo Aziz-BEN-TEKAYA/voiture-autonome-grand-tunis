@@ -58,6 +58,29 @@ class Instruction {
       );
 }
 
+/// Portion encombrée d'un trajet, colorée sur la carte. niveau : 1 dense, 2 saturé, 3 bloqué
+/// (temps de parcours / temps à vitesse libre : 1,25 / 1,6 / 2,5). source : « modele » ou « tomtom » (en direct).
+class PortionTrafic {
+  PortionTrafic({required this.niveau, required this.points, this.source = 'modele'});
+  final int niveau;
+  final List<LatLng> points;
+  final String source;
+
+  factory PortionTrafic.fromJson(Map<String, dynamic> j) => PortionTrafic(
+        niveau: (j['niveau'] as num? ?? 1).round().clamp(1, 3),
+        source: (j['source'] ?? 'modele') as String,
+        points: [
+          for (final p in (j['points'] ?? const []) as List)
+            LatLng(((p as List)[0] as num).toDouble(), (p[1] as num).toDouble()),
+        ],
+      );
+}
+
+List<PortionTrafic> lirePortions(Object? liste) => [
+      for (final p in (liste ?? const []) as List)
+        if (p is Map<String, dynamic>) PortionTrafic.fromJson(p),
+    ]..removeWhere((p) => p.points.length < 2);
+
 class Itineraire {
   Itineraire({
     required this.id,
@@ -80,6 +103,7 @@ class Itineraire {
     this.aLHeure,
     this.retardMin,
     this.margeMin,
+    this.trafic = const [],
   });
 
   final String id;
@@ -102,6 +126,7 @@ class Itineraire {
   final bool? aLHeure; // null si aucune heure « Arriver avant » n'a été demandée
   final int? retardMin;
   final int? margeMin;
+  final List<PortionTrafic> trafic; // portions encombrées (saturation) à colorer sur la carte
 
   bool get estIa => id == 'ia';
 
@@ -137,6 +162,7 @@ class Itineraire {
       aLHeure: j['a_l_heure'] as bool?,
       retardMin: (j['retard_min'] as num?)?.round(),
       margeMin: (j['marge_min'] as num?)?.round(),
+      trafic: lirePortions(j['trafic']),
     );
   }
 }
@@ -175,18 +201,30 @@ class Alternative {
 }
 
 class Suivi {
-  Suivi({required this.alerte, required this.messages, this.minutesRestantes, this.ratio15, this.alternative});
+  Suivi({
+    required this.alerte,
+    required this.messages,
+    this.minutesRestantes,
+    this.ratio15,
+    this.probaBouchon,
+    this.alternative,
+    this.trafic = const [],
+  });
   final bool alerte;
   final List<String> messages;
   final double? minutesRestantes;
   final double? ratio15;
+  final double? probaBouchon;
   final Alternative? alternative;
+  final List<PortionTrafic> trafic; // saturation de la suite du trajet, à l'heure de la vérification
 
   factory Suivi.fromJson(Map<String, dynamic> j) => Suivi(
         alerte: (j['alerte'] ?? false) as bool,
         messages: [for (final m in (j['messages'] ?? const []) as List) m.toString()],
         minutesRestantes: (j['minutes_restantes'] as num?)?.toDouble(),
         ratio15: (j['ratio_15min'] as num?)?.toDouble(),
+        probaBouchon: (j['proba_bouchon'] as num?)?.toDouble(),
+        trafic: lirePortions(j['trafic']),
         alternative: j['alternative'] is Map ? Alternative.fromJson(j['alternative'] as Map<String, dynamic>) : null,
       );
 }
@@ -290,9 +328,11 @@ class ApiClient {
   /// Avec [destination], le serveur peut proposer un chemin alternatif : il le cherche s'il prévoit un bouchon
   /// ou un incident, ou si [alternative] est vrai (recherche plus lente : itinéraires recalculés).
   Future<Suivi> suivi(List<int> troncons, LatLng position,
-      {LatLng? destination, String profil = 'equilibre', bool alternative = false}) async {
+      {LatLng? destination, String profil = 'equilibre', bool alternative = false, DateTime? heure}) async {
     final corps = jsonEncode({
       'troncons': troncons,
+      // Mode démo : heure simulée du trajet (le trafic prévu avance avec la voiture virtuelle)
+      if (heure != null) 'depart': heure.toUtc().toIso8601String(),
       'position': {'lat': position.latitude, 'lon': position.longitude},
       if (destination != null) ...{
         'destination': {'lat': destination.latitude, 'lon': destination.longitude},

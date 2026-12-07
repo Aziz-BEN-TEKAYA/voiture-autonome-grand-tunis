@@ -165,6 +165,28 @@ def test_itineraires_tomtom_notes_et_ia(client, service, monkeypatch):
     assert ia["instructions"][0]["texte"] == "Départ" and ia["instructions"][-1]["texte"] == "Vous êtes arrivé"
 
 
+def test_saturation_et_proba_bouchon(client, service, monkeypatch):
+    """Heure de pointe : bouchon probable et portions encombrées sur la carte ; la nuit : 0 % et rien à colorer.
+    Départ immédiat avec un bouchon TomTom (JAM, magnitude 3) sur le tracé : proba >= 0,9 et section dessinée."""
+    rep, _ = faux_tomtom(service)
+    monkeypatch.setattr(tomtom, "calculer_itineraire", lambda *a, **k: rep)
+    monkeypatch.setattr(tomtom, "incidents", lambda bbox=None: [])
+    ch = rep["routes"][0]["_troncons"]
+    lundi = dt.datetime(2030, 1, 7, tzinfo=dt.timezone(dt.timedelta(hours=1)))
+    pointe = service.prevoir(ch, lundi.replace(hour=8))
+    nuit = service.prevoir(ch, lundi.replace(hour=22))
+    assert nuit["proba_bouchon"] == 0 and service.trafic_carte(ch, nuit["saturation"]) == []
+    assert pointe["saturation"].max() > nuit["saturation"].max()
+    portions = service.trafic_carte(ch, pointe["saturation"])
+    assert portions and all(p["niveau"] in (1, 2, 3) and len(p["points"]) >= 2 for p in portions)
+    d = client.post("/api/itineraires", json={"origine": list(BAB_BHAR), "destination": list(AEROPORT)}).get_json()
+    t0 = d["itineraires"][0]
+    assert t0["proba_bouchon"] >= 0.9
+    tt = [p for p in t0["trafic"] if p["source"] == "tomtom"]
+    assert len(tt) == 1 and tt[0]["niveau"] == 3
+    assert all("trafic" in x for x in d["itineraires"])
+
+
 def test_arrivee_avant_a_l_heure_ou_en_retard(client, service, monkeypatch):
     rep, _ = faux_tomtom(service)
     monkeypatch.setattr(tomtom, "calculer_itineraire", lambda *a, **k: rep)
@@ -236,6 +258,7 @@ def test_suivi_en_route(client, service, monkeypatch):
     assert r.status_code == 200 and d["troncons_restants"] >= len(ch) - 1
     assert d["alerte"] and any("Accident" in m for m in d["messages"])
     assert d["alternative"] is None                     # sans destination : pas de recherche d'alternative
+    assert isinstance(d["trafic"], list)                # portions encombrées de la suite du trajet (carte)
     # Avec destination et alerte : recherche faite (vrais itinéraires simulés) ; réponse None ou complète
     monkeypatch.setattr(tomtom, "calculer_itineraire", lambda *a, **k: rep)
     monkeypatch.setattr(tomtom, "temps_trace_impose", lambda pts, depart=None: {"travelTimeInSeconds": 900})

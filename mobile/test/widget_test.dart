@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:voitureautonome/api.dart';
+import 'package:voitureautonome/ecrans/navigation.dart';
 import 'package:voitureautonome/ecrans/resultats.dart';
 import 'package:voitureautonome/guidage.dart';
 import 'package:voitureautonome/main.dart';
@@ -209,5 +210,70 @@ void main() {
     ));
     expect(find.text('En retard de 11 min'), findsOneWidget);
     expect(find.text('Arrivée prévue : 08:31'), findsOneWidget);
+  });
+
+  test('saturation : portions lues (itinéraire et suivi), heure simulée envoyée', () async {
+    final it = Itineraire.fromJson({
+      ...((reponseItineraires['itineraires'] as List)[0] as Map<String, dynamic>),
+      'trafic': [
+        {'niveau': 2, 'ratio': 1.9, 'source': 'modele', 'points': [[36.80, 10.18], [36.81, 10.19]]},
+        {'niveau': 3, 'ratio': null, 'source': 'tomtom', 'points': [[36.81, 10.19], [36.82, 10.20], [36.83, 10.21]]},
+        {'niveau': 1, 'points': [[36.83, 10.21]]}, // un seul point : ignorée
+      ],
+    });
+    expect(it.trafic.map((p) => p.niveau), [2, 3]);
+    expect(it.trafic[1].source, 'tomtom');
+    expect(it.trafic[1].points, hasLength(3));
+    expect(Itineraire.fromJson((reponseItineraires['itineraires'] as List)[0] as Map<String, dynamic>).trafic, isEmpty);
+    expect(polylignesTrafic(it.trafic).map((p) => p.color), [couleurSaturation(2), couleurSaturation(3)]);
+
+    final heure = DateTime.utc(2026, 12, 7, 7, 30);
+    final client = MockClient((req) async {
+      expect((jsonDecode(req.body) as Map)['depart'], '2026-12-07T07:30:00.000Z');
+      return http.Response(
+          jsonEncode({
+            'alerte': false,
+            'messages': [],
+            'proba_bouchon': 0.42,
+            'trafic': [
+              {'niveau': 1, 'points': [[36.8, 10.18], [36.81, 10.19]]}
+            ],
+          }),
+          200);
+    });
+    final s = await ApiClient('http://pc', client: client).suivi([1], const LatLng(36.8, 10.18), heure: heure);
+    expect(s.probaBouchon, 0.42);
+    expect(s.trafic.single.niveau, 1);
+  });
+
+  testWidgets('chemin plus rapide : bascule automatique après le compte à rebours', (tester) async {
+    final it = Itineraire.fromJson((reponseItineraires['itineraires'] as List)[0] as Map<String, dynamic>);
+    final alt = Alternative(gainMin: 5, minutes: 12, minutesActuel: 17, itineraire: it);
+    Future<bool?>? reponse;
+    await tester.pumpWidget(MaterialApp(
+      home: Builder(
+        builder: (c) => TextButton(
+          onPressed: () => reponse = showDialog<bool>(context: c, builder: (_) => DialogueAlternative(alt: alt, secondes: 3)),
+          child: const Text('ouvrir'),
+        ),
+      ),
+    ));
+    await tester.tap(find.text('ouvrir'));
+    await tester.pump();
+    expect(find.text('Changement automatique dans 3 s'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.text('Changement automatique dans 2 s'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('dialogue_alternative')), findsNothing);
+    expect(await reponse, isTrue);
+
+    // Le conducteur garde son trajet : réponse false, pas de bascule
+    await tester.tap(find.text('ouvrir'));
+    await tester.pump();
+    await tester.tap(find.text('Garder mon trajet'));
+    await tester.pumpAndSettle();
+    expect(await reponse, isFalse);
+    await tester.pump(const Duration(seconds: 5));
   });
 }

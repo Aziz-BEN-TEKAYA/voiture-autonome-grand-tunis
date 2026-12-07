@@ -25,6 +25,51 @@ TileLayer coucheOsm() => TileLayer(
       maxZoom: 19,
     );
 
+/// Couleurs de saturation (comme les applis de navigation) : dense orange, saturé rouge, bloqué rouge foncé.
+Color couleurSaturation(int niveau) => switch (niveau) {
+      3 => const Color(0xFF7F0000),
+      2 => const Color(0xFFE53935),
+      _ => const Color(0xFFFB8C00),
+    };
+
+/// Portions encombrées dessinées par-dessus le tracé (même épaisseur, sans bordure).
+List<Polyline> polylignesTrafic(List<PortionTrafic> portions, {double epaisseur = 7}) => [
+      for (final p in [...portions]..sort((a, b) => a.niveau.compareTo(b.niveau)))
+        Polyline(points: p.points, strokeWidth: epaisseur, color: couleurSaturation(p.niveau)),
+    ];
+
+/// Légende de la saturation, en surimpression sur la carte.
+class LegendeTrafic extends StatelessWidget {
+  const LegendeTrafic({super.key, this.couleurFluide = const Color(0xFF1A73E8)});
+  final Color couleurFluide;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget entree(Color c, String texte) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 1),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Container(width: 16, height: 5, decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(2))),
+            const SizedBox(width: 6),
+            Text(texte, style: const TextStyle(fontSize: 11)),
+          ]),
+        );
+    return Card(
+      key: const Key('legende_trafic'),
+      margin: EdgeInsets.zero,
+      color: Colors.white.withValues(alpha: 0.92),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 6, 10, 6),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          entree(couleurFluide, 'Fluide'),
+          entree(couleurSaturation(1), 'Dense'),
+          entree(couleurSaturation(2), 'Saturé'),
+          entree(couleurSaturation(3), 'Bloqué'),
+        ]),
+      ),
+    );
+  }
+}
+
 Widget attributionOsm() => SimpleAttributionLayer.singleLink(text: '© contributeurs OpenStreetMap');
 
 class ResultatsEcran extends StatefulWidget {
@@ -191,6 +236,8 @@ class _ResultatsEcranState extends State<ResultatsEcran> {
                 borderColor: Colors.white,
               ),
           ]),
+          // Saturation de l'itinéraire choisi : portions denses / saturées / bloquées
+          PolylineLayer(polylines: polylignesTrafic(its[_choisi].trafic)),
           MarkerLayer(markers: [
             Marker(point: widget.depart.position, width: 36, height: 36,
                 child: const Icon(Icons.trip_origin, color: Color(0xFF1B5E20), size: 28)),
@@ -212,6 +259,7 @@ class _ResultatsEcranState extends State<ResultatsEcran> {
         ],
       ),
       if (_charge) const LinearProgressIndicator(),
+      Positioned(top: 10, right: 10, child: LegendeTrafic(couleurFluide: couleurRoute(_choisi, its[_choisi]))),
       DraggableScrollableSheet(
         initialChildSize: 0.42,
         minChildSize: 0.18,

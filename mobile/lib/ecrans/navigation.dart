@@ -1,8 +1,11 @@
 // Écran 3 : suivi en route. Position GPS sur la carte, prochaine instruction, re-vérification toutes les
 // 3 minutes (/api/suivi) avec alerte si un bouchon est prévu ; ou ouverture d'une appli de navigation.
-// Chemin alternatif : une vérification sur deux (et sur le bouton « actualiser »), le serveur cherche un autre chemin
-// depuis la position actuelle ; s'il fait gagner au moins 3 min, l'appli le propose et le conducteur choisit.
-// Mode démo (demo: true) : une voiture virtuelle suit le tracé à la place du GPS (voir simulation.dart).
+// Saturation : la carte colore les portions denses / saturées / bloquées de la suite du trajet, mises à jour à
+// chaque vérification. Chemin dynamique : à chaque vérification (et sur le bouton « actualiser »), le serveur cherche
+// un autre chemin depuis la position actuelle ; s'il fait gagner au moins 3 min, l'appli le propose et bascule
+// automatiquement dessus au bout de 10 s si le conducteur ne répond pas (il peut garder son trajet).
+// Mode démo (demo: true) : une voiture virtuelle suit le tracé à la place du GPS (voir simulation.dart) ; l'heure du
+// trafic avance avec elle (heure simulée envoyée au serveur), on voit donc le trafic évoluer pendant le trajet.
 import 'dart:async';
 
 import 'package:flutter_map/flutter_map.dart';
@@ -15,9 +18,10 @@ import '../guidage.dart';
 import '../position.dart';
 import '../reglages.dart';
 import '../simulation.dart';
-import 'resultats.dart' show attributionOsm, coucheOsm;
+import 'resultats.dart' show LegendeTrafic, attributionOsm, coucheOsm, polylignesTrafic;
 
 const periodeVerification = Duration(minutes: 3);
+const delaiBasculeAuto = 10; // secondes avant de prendre automatiquement le chemin plus rapide
 
 IconData iconeInstruction(String? texte) {
   final t = (texte ?? '').toLowerCase();
@@ -56,9 +60,9 @@ class _NavigationEcranState extends State<NavigationEcran> {
   final _carte = MapController();
   late Itineraire _it = widget.itineraire; // remplacé si le conducteur accepte un chemin alternatif
   late Guidage _guidage = Guidage(_it.points, _it.instructions);
-  int _nbVerifications = 0;
   double? _gainRefuse; // alternative refusée : on ne la repropose que si le gain augmente nettement
   bool _dialogueOuvert = false;
+  String? _derniereAlerte;
   StreamSubscription<LatLng>? _abonnement;
   Timer? _minuteur;
   LatLng? _position;
@@ -69,6 +73,17 @@ class _NavigationEcranState extends State<NavigationEcran> {
   DateTime? _heureSuivi;
   bool _verification = false;
   SimulateurTrajet? _simulation;
+  late List<PortionTrafic> _trafic = _it.trafic; // saturation affichée (suite du trajet)
+  final DateTime _heureDepart = DateTime.now();
+  double _secondesSimuleesAvant = 0; // démo : temps simulé sur les tracés précédents (avant un changement de chemin)
+
+  /// Démo : heure du trajet simulé (départ + distance parcourue / vitesse), sinon null (le serveur prend maintenant).
+  DateTime? get _heureSimulee {
+    final sim = _simulation;
+    if (sim == null) return null;
+    final s = _secondesSimuleesAvant + sim.parcouru / sim.vitesseMS;
+    return _heureDepart.add(Duration(seconds: s.round()));
+  }
 
   @override
   void initState() {
@@ -93,7 +108,7 @@ class _NavigationEcranState extends State<NavigationEcran> {
   void _programmerVerification() {
     _minuteur?.cancel();
     final facteur = _simulation?.acceleration ?? 1;
-    _minuteur = Timer.periodic(periodeVerification ~/ facteur, (_) => _verifier(alternative: _nbVerifications.isOdd));
+    _minuteur = Timer.periodic(periodeVerification ~/ facteur, (_) => _verifier(alternative: true));
   }
 
   void _demarrerDemo() {
@@ -124,8 +139,9 @@ class _NavigationEcranState extends State<NavigationEcran> {
       _dernierSuivi = null;
       _heureSuivi = null;
       _it = widget.itineraire; // on repart du trajet choisi au départ
+      _trafic = _it.trafic;
+      _secondesSimuleesAvant = 0;
       _gainRefuse = null;
-      _nbVerifications = 0;
     });
     _guidage = Guidage(_it.points, _it.instructions);
     _demarrerDemo();
@@ -161,20 +177,22 @@ class _NavigationEcranState extends State<NavigationEcran> {
     if (p == null || _verification || _it.troncons.isEmpty) return;
     if (_etat?.arrive == true) return;
     setState(() => _verification = true);
-    _nbVerifications++;
     try {
-      final s = await widget.reglages.api.suivi(_it.troncons, p,
-          destination: widget.arrivee.position, profil: widget.profil, alternative: alternative);
-      if (!mounted) return;
+      final troncons = _it.troncons;
+      final s = await widget.reglages.api.suivi(troncons, p,
+          destination: widget.arrivee.position, profil: widget.profil, alternative: alternative, heure: _heureSimulee);
+      if (!mounted || !identical(troncons, _it.troncons)) return; // chemin changé entre-temps : réponse périmée
       setState(() {
         _dernierSuivi = s;
         _heureSuivi = DateTime.now();
+        _trafic = s.trafic;
       });
       final alt = s.alternative;
       if (alt != null && (_gainRefuse == null || alt.gainMin >= _gainRefuse! + 2)) {
         _proposerAlternative(alt, s.alerte ? s.messages.join('\n') : null);
-      } else if (s.alerte) {
-        _alerte(s.messages.join('\n'));
+      } else if (s.alerte && s.messages.join('\n') != _derniereAlerte) {
+        _derniereAlerte = s.messages.join('\n'); // même alerte qu'à la vérification précédente : pas de nouveau dialogue
+        _alerte(_derniereAlerte!);
       }
     } on ApiException catch (e) {
       if (mounted) {
@@ -189,23 +207,11 @@ class _NavigationEcranState extends State<NavigationEcran> {
   Future<void> _proposerAlternative(Alternative alt, String? alerte) async {
     if (_dialogueOuvert) return;
     _dialogueOuvert = true;
+    final facteur = _simulation?.acceleration ?? 1;
     final accepte = await showDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
-        key: const Key('dialogue_alternative'),
-        icon: const Icon(Icons.alt_route, color: Color(0xFF1565C0), size: 36),
-        title: Text('Chemin plus rapide : ${formatDuree((alt.gainMin * 60).round())} de gagnées'),
-        content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          if (alerte != null) ...[Text(alerte), const SizedBox(height: 8)],
-          Text('Trajet actuel : encore ~${formatDuree((alt.minutesActuel * 60).round())}'),
-          Text('Par ${alt.itineraire.nom} : ~${formatDuree((alt.minutes * 60).round())} '
-              '(${formatDistance(alt.itineraire.distanceM)}, ${libelleRisque(alt.itineraire.niveauRisque).toLowerCase()})'),
-        ]),
-        actions: [
-          TextButton(onPressed: () => Navigator.of(c).pop(false), child: const Text('Garder mon trajet')),
-          FilledButton(onPressed: () => Navigator.of(c).pop(true), child: const Text('Prendre ce chemin')),
-        ],
-      ),
+      barrierDismissible: false,
+      builder: (c) => DialogueAlternative(alt: alt, alerte: alerte, secondes: (delaiBasculeAuto / facteur).ceil().clamp(3, 10)),
     );
     _dialogueOuvert = false;
     if (!mounted) return;
@@ -220,6 +226,7 @@ class _NavigationEcranState extends State<NavigationEcran> {
     if (nouveau.points.length < 2) return;
     setState(() {
       _it = nouveau;
+      _trafic = nouveau.trafic;
       _guidage = Guidage(nouveau.points, nouveau.instructions);
       _gainRefuse = null;
       if (_position != null) _etat = _guidage.mettreAJour(_position!);
@@ -227,6 +234,7 @@ class _NavigationEcranState extends State<NavigationEcran> {
     if (_simulation != null) {
       // Démo : la voiture virtuelle repart sur le nouveau tracé, qui commence à sa position actuelle
       final a = _simulation!.acceleration;
+      _secondesSimuleesAvant += _simulation!.parcouru / _simulation!.vitesseMS;
       _simulation!.arreter();
       _abonnement?.cancel();
       _demarrerDemo();
@@ -343,6 +351,7 @@ class _NavigationEcranState extends State<NavigationEcran> {
                 PolylineLayer(polylines: [
                   Polyline(points: it.points, strokeWidth: 7, color: widget.couleur, borderStrokeWidth: 2, borderColor: Colors.white),
                 ]),
+                PolylineLayer(polylines: polylignesTrafic(_trafic)),
                 MarkerLayer(markers: [
                   Marker(point: widget.arrivee.position, width: 40, height: 40, alignment: Alignment.topCenter,
                       child: const Icon(Icons.place, color: Color(0xFFC62828), size: 40)),
@@ -364,6 +373,7 @@ class _NavigationEcranState extends State<NavigationEcran> {
                 attributionOsm(),
               ],
             ),
+            Positioned(top: 10, right: 10, child: LegendeTrafic(couleurFluide: widget.couleur)),
             if (!_suivre)
               Positioned(
                 right: 16,
@@ -398,7 +408,8 @@ class _NavigationEcranState extends State<NavigationEcran> {
                         ? 'Trafic re-vérifié toutes les 3 min${widget.demo ? ' de trajet' : ''}'
                         : 'Trafic vérifié à ${_heureSuivi!.hour.toString().padLeft(2, '0')}:'
                             '${_heureSuivi!.minute.toString().padLeft(2, '0')}'
-                            '${_dernierSuivi!.alerte ? ' : bouchon prévu' : ' : rien à signaler'}',
+                            '${_dernierSuivi!.alerte ? ' : bouchon prévu' : ' : rien à signaler'}'
+                            '${_dernierSuivi!.probaBouchon != null ? ' · bouchon ${(_dernierSuivi!.probaBouchon! * 100).round()} %' : ''}',
                     style: theme.textTheme.bodySmall,
                   ),
                 ]),
@@ -451,5 +462,71 @@ class _NavigationEcranState extends State<NavigationEcran> {
     if (e == null) return 'Rejoignez le point de départ';
     if (e.arrive) return 'Vous êtes arrivé';
     return e.prochaine?.texte ?? 'Continuez tout droit jusqu\'à l\'arrivée';
+  }
+}
+
+/// Proposition d'un chemin plus rapide, avec compte à rebours : sans réponse, l'appli bascule dessus (true).
+class DialogueAlternative extends StatefulWidget {
+  const DialogueAlternative({super.key, required this.alt, this.alerte, this.secondes = delaiBasculeAuto});
+  final Alternative alt;
+  final String? alerte;
+  final int secondes;
+
+  @override
+  State<DialogueAlternative> createState() => _DialogueAlternativeState();
+}
+
+class _DialogueAlternativeState extends State<DialogueAlternative> {
+  late int _reste = widget.secondes;
+  Timer? _minuteur;
+
+  @override
+  void initState() {
+    super.initState();
+    _minuteur = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (!mounted) return;
+      if (_reste <= 1) {
+        _minuteur?.cancel();
+        Navigator.of(context).pop(true);
+      } else {
+        setState(() => _reste--);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _minuteur?.cancel();
+    super.dispose();
+  }
+
+  void _repondre(bool oui) {
+    _minuteur?.cancel();
+    Navigator.of(context).pop(oui);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final alt = widget.alt;
+    return AlertDialog(
+      key: const Key('dialogue_alternative'),
+      icon: const Icon(Icons.alt_route, color: Color(0xFF1565C0), size: 36),
+      title: Text('Chemin plus rapide : ${formatDuree((alt.gainMin * 60).round())} de gagnées'),
+      content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        if (widget.alerte != null) ...[Text(widget.alerte!), const SizedBox(height: 8)],
+        Text('Trajet actuel : encore ~${formatDuree((alt.minutesActuel * 60).round())}'),
+        Text('Par ${alt.itineraire.nom} : ~${formatDuree((alt.minutes * 60).round())} '
+            '(${formatDistance(alt.itineraire.distanceM)}, ${libelleRisque(alt.itineraire.niveauRisque).toLowerCase()})'),
+        const SizedBox(height: 12),
+        LinearProgressIndicator(value: _reste / widget.secondes),
+        const SizedBox(height: 4),
+        Text('Changement automatique dans $_reste s', key: const Key('compte_a_rebours'),
+            style: Theme.of(context).textTheme.bodySmall),
+      ]),
+      actions: [
+        TextButton(onPressed: () => _repondre(false), child: const Text('Garder mon trajet')),
+        FilledButton(onPressed: () => _repondre(true), child: const Text('Prendre ce chemin')),
+      ],
+    );
   }
 }

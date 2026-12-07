@@ -254,7 +254,15 @@ RISQUE_ROUTE = {
     "pluie_mm_h": 0.5,              # au-delà : chaussée mouillée
     "facteur_pluie": 1.3,           # points de manoeuvre multipliés sous la pluie
     "seuils_par_10km": (4, 8),      # niveau : faible < 4 <= moyen < 8 <= élevé (points pour 10 km)
-    "seuil_bouchon": 1.2,           # proba bouchon = P(temps réel > 1,2 x temps estimé maintenant)
+    "seuil_bouchon": 1.2,           # en route : alerte si le temps restant prévu dans 15 min dépasse 1,2 x l'actuel
+    # Saturation d'un tronçon = temps de parcours de la chaussée / temps à vitesse libre (sans l'attente au carrefour) :
+    # fluide < 1,25 <= dense < 1,6 <= saturé < 2,5 <= bloqué (niveaux 0 à 3, couleurs de la carte)
+    "seuils_saturation": (1.25, 1.6, 2.5),
+    # Bouchon sur un trajet = au moins 1 min perdue sur des tronçons saturés (niveau >= 2) pendant le parcours ;
+    # proba bouchon = part des journées simulées x départs (maintenant, +5, +10 min) où c'est le cas
+    "bouchon_perte_min": 1.0,
+    # Bouchon signalé en direct par TomTom sur l'itinéraire (départ immédiat) : proba au moins égale à
+    "proba_bouchon_signale": {1: 0.5, 2: 0.9, 3: 0.9, 4: 0.5},   # selon magnitudeOfDelay (1 faible ... 3 fort, 4 inconnu)
 }
 
 _ORIGINAUX = {k: copy.deepcopy(globals()[k]) for k in ["DEMANDE", "ENV", "DONNEES"]}
